@@ -1,0 +1,22 @@
+{
+  "data": "data/cnn_clean",
+  "out": "results/cnn/full_image_clean",
+  "epochs": 15,
+  "batch_size": 64,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "workers": 0,
+  "seed": 12345,
+  "patience": 6,
+  "device": "mps",
+  "progress_every": 25,
+  "charset": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ",
+  "label_length": 7,
+  "image_size": [
+    280,
+    80
+  ],
+  "train_count": 20000,
+  "val_count": 2000,
+  "architecture": "CaptchaCNN full image, 7 position heads"
+}

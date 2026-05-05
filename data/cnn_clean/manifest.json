@@ -1,0 +1,13 @@
+{
+  "train_count": 20000,
+  "val_count": 2000,
+  "seed": 54321,
+  "excluded_eval_strings": "dataset/strings.csv",
+  "image_size": [
+    280,
+    80
+  ],
+  "font_path": "/System/Library/Fonts/Supplemental/Arial.ttf",
+  "font_size": 36,
+  "label_length": 7
+}
