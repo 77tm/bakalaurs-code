@@ -1,91 +1,91 @@
 method_key,method,degradation,metric,n_points,x_start,x_end,robustness_auc,robustness_auc_percent,baseline_value,worst_value,worst_intensity
-ocr,OCR Tesseract LSTM,blur,exact_match_accuracy,6,0.000000,3.000000,0.694333,69.433333,0.779000,0.369000,3
-ocr,OCR Tesseract LSTM,blur,character_accuracy,6,0.000000,3.000000,0.948607,94.860692,0.971857,0.850857,3
-ocr,OCR Tesseract LSTM,blur,cer,6,0.000000,3.000000,0.062369,6.236892,0.036429,0.173286,3
-ocr,OCR Tesseract LSTM,resize_degradation,exact_match_accuracy,5,0.000000,75.000000,0.758733,75.873333,0.779000,0.487000,25
-ocr,OCR Tesseract LSTM,resize_degradation,character_accuracy,5,0.000000,75.000000,0.966981,96.698110,0.971857,0.912143,25
-ocr,OCR Tesseract LSTM,resize_degradation,cer,5,0.000000,75.000000,0.041695,4.169527,0.036429,0.109286,25
-ocr,OCR Tesseract LSTM,pixel_loss,exact_match_accuracy,7,0.000000,40.000000,0.379375,37.937500,0.779000,0.061000,40
-ocr,OCR Tesseract LSTM,pixel_loss,character_accuracy,7,0.000000,40.000000,0.837759,83.775913,0.971857,0.460714,40
-ocr,OCR Tesseract LSTM,pixel_loss,cer,7,0.000000,40.000000,0.190500,19.049975,0.036429,0.567143,40
-ocr,OCR Tesseract LSTM,threshold_error,exact_match_accuracy,9,-40.000000,40.000000,0.367938,36.793750,0.655000,0.000000,40
-ocr,OCR Tesseract LSTM,threshold_error,character_accuracy,9,-40.000000,40.000000,0.640170,64.016969,0.955143,0.002857,40
-ocr,OCR Tesseract LSTM,threshold_error,cer,9,-40.000000,40.000000,0.371214,37.121425,0.059429,0.997857,40
-ocr,OCR Tesseract LSTM,noise_background,exact_match_accuracy,7,0.000000,20.000000,0.083925,8.392500,0.779000,0.000000,10
-ocr,OCR Tesseract LSTM,noise_background,character_accuracy,7,0.000000,20.000000,0.161036,16.103555,0.971857,0.002571,10
-ocr,OCR Tesseract LSTM,noise_background,cer,7,0.000000,20.000000,0.844454,84.445363,0.036429,0.997429,10
-ocr,OCR Tesseract LSTM,noise_full,exact_match_accuracy,7,0.000000,20.000000,0.150950,15.095000,0.779000,0.001000,20
-ocr,OCR Tesseract LSTM,noise_full,character_accuracy,7,0.000000,20.000000,0.280479,28.047857,0.971857,0.001000,20
-ocr,OCR Tesseract LSTM,noise_full,cer,7,0.000000,20.000000,0.729879,72.987863,0.036429,0.999000,20
-ocr,OCR Tesseract LSTM,occlusion_white,exact_match_accuracy,6,0.000000,30.000000,0.431250,43.125000,0.779000,0.090000,30
-ocr,OCR Tesseract LSTM,occlusion_white,character_accuracy,6,0.000000,30.000000,0.874857,87.485717,0.971857,0.686429,30
-ocr,OCR Tesseract LSTM,occlusion_white,cer,6,0.000000,30.000000,0.165845,16.584525,0.036429,0.400571,30
-ocr,OCR Tesseract LSTM,occlusion_black,exact_match_accuracy,6,0.000000,30.000000,0.083083,8.308333,0.779000,0.000000,15
-ocr,OCR Tesseract LSTM,occlusion_black,character_accuracy,6,0.000000,30.000000,0.504488,50.448817,0.971857,0.132571,30
-ocr,OCR Tesseract LSTM,occlusion_black,cer,6,0.000000,30.000000,0.713167,71.316675,0.036429,1.127286,30
-ocr,OCR Tesseract LSTM,erosion,exact_match_accuracy,4,0.000000,3.000000,0.282833,28.283333,0.779000,0.052000,3
-ocr,OCR Tesseract LSTM,erosion,character_accuracy,4,0.000000,3.000000,0.762000,76.200033,0.971857,0.612143,3
-ocr,OCR Tesseract LSTM,erosion,cer,4,0.000000,3.000000,0.276738,27.673833,0.036429,0.462857,3
-ocr,OCR Tesseract LSTM,dilation,exact_match_accuracy,4,0.000000,3.000000,0.608000,60.800000,0.779000,0.271000,3
-ocr,OCR Tesseract LSTM,dilation,character_accuracy,4,0.000000,3.000000,0.875929,87.592867,0.971857,0.590857,3
-ocr,OCR Tesseract LSTM,dilation,cer,4,0.000000,3.000000,0.132810,13.280967,0.036429,0.418143,3
-cnn_clean,CNN clean-trained,blur,exact_match_accuracy,6,0.000000,3.000000,0.086167,8.616667,0.972000,0.000000,1
-cnn_clean,CNN clean-trained,blur,character_accuracy,6,0.000000,3.000000,0.215203,21.520258,0.995857,0.030857,3
-cnn_clean,CNN clean-trained,blur,cer,6,0.000000,3.000000,0.784869,78.486892,0.004143,0.969143,3
-cnn_clean,CNN clean-trained,resize_degradation,exact_match_accuracy,5,0.000000,75.000000,0.162000,16.200000,0.972000,0.000000,75
-cnn_clean,CNN clean-trained,resize_degradation,character_accuracy,5,0.000000,75.000000,0.220819,22.081897,0.995857,0.033286,25
-cnn_clean,CNN clean-trained,resize_degradation,cer,5,0.000000,75.000000,0.779228,77.922837,0.004143,0.966714,25
-cnn_clean,CNN clean-trained,pixel_loss,exact_match_accuracy,7,0.000000,40.000000,0.141625,14.162500,0.972000,0.000000,20
-cnn_clean,CNN clean-trained,pixel_loss,character_accuracy,7,0.000000,40.000000,0.494009,49.400862,0.995857,0.168000,40
-cnn_clean,CNN clean-trained,pixel_loss,cer,7,0.000000,40.000000,0.506402,50.640194,0.004143,0.832286,40
-cnn_clean,CNN clean-trained,threshold_error,exact_match_accuracy,9,-40.000000,40.000000,0.007750,0.775000,0.014000,0.000000,10
-cnn_clean,CNN clean-trained,threshold_error,character_accuracy,9,-40.000000,40.000000,0.348973,34.897325,0.564429,0.039714,40
-cnn_clean,CNN clean-trained,threshold_error,cer,9,-40.000000,40.000000,0.653027,65.302681,0.436143,0.962286,40
-cnn_clean,CNN clean-trained,noise_background,exact_match_accuracy,7,0.000000,20.000000,0.024300,2.430000,0.972000,0.000000,1
-cnn_clean,CNN clean-trained,noise_background,character_accuracy,7,0.000000,20.000000,0.050736,5.073580,0.995857,0.022429,20
-cnn_clean,CNN clean-trained,noise_background,cer,7,0.000000,20.000000,0.949997,94.999668,0.004143,0.978286,20
-cnn_clean,CNN clean-trained,noise_full,exact_match_accuracy,7,0.000000,20.000000,0.024300,2.430000,0.972000,0.000000,1
-cnn_clean,CNN clean-trained,noise_full,character_accuracy,7,0.000000,20.000000,0.060175,6.017480,0.995857,0.024571,15
-cnn_clean,CNN clean-trained,noise_full,cer,7,0.000000,20.000000,0.940682,94.068223,0.004143,0.976429,15
-cnn_clean,CNN clean-trained,occlusion_white,exact_match_accuracy,6,0.000000,30.000000,0.200583,20.058333,0.972000,0.000000,30
-cnn_clean,CNN clean-trained,occlusion_white,character_accuracy,6,0.000000,30.000000,0.647905,64.790475,0.995857,0.252143,30
-cnn_clean,CNN clean-trained,occlusion_white,cer,6,0.000000,30.000000,0.353214,35.321433,0.004143,0.748857,30
-cnn_clean,CNN clean-trained,occlusion_black,exact_match_accuracy,6,0.000000,30.000000,0.083667,8.366667,0.972000,0.000000,10
-cnn_clean,CNN clean-trained,occlusion_black,character_accuracy,6,0.000000,30.000000,0.351881,35.188075,0.995857,0.174286,30
-cnn_clean,CNN clean-trained,occlusion_black,cer,6,0.000000,30.000000,0.648762,64.876200,0.004143,0.826143,30
-cnn_clean,CNN clean-trained,erosion,exact_match_accuracy,4,0.000000,3.000000,0.162000,16.200000,0.972000,0.000000,1
-cnn_clean,CNN clean-trained,erosion,character_accuracy,4,0.000000,3.000000,0.283214,28.321400,0.995857,0.049143,3
-cnn_clean,CNN clean-trained,erosion,cer,4,0.000000,3.000000,0.717048,71.704750,0.004143,0.951286,3
-cnn_clean,CNN clean-trained,dilation,exact_match_accuracy,4,0.000000,3.000000,0.162000,16.200000,0.972000,0.000000,1
-cnn_clean,CNN clean-trained,dilation,character_accuracy,4,0.000000,3.000000,0.234833,23.483333,0.995857,0.023429,3
-cnn_clean,CNN clean-trained,dilation,cer,4,0.000000,3.000000,0.765405,76.540467,0.004143,0.976571,3
-cnn_augmented,CNN augmented-trained,blur,exact_match_accuracy,6,0.000000,3.000000,0.562250,56.225000,0.980000,0.000000,3
-cnn_augmented,CNN augmented-trained,blur,character_accuracy,6,0.000000,3.000000,0.704881,70.488100,0.997000,0.022857,3
-cnn_augmented,CNN augmented-trained,blur,cer,6,0.000000,3.000000,0.295333,29.533325,0.003000,0.977143,3
-cnn_augmented,CNN augmented-trained,resize_degradation,exact_match_accuracy,5,0.000000,75.000000,0.851033,85.103333,0.980000,0.000000,25
-cnn_augmented,CNN augmented-trained,resize_degradation,character_accuracy,5,0.000000,75.000000,0.922500,92.249993,0.997000,0.054857,25
-cnn_augmented,CNN augmented-trained,resize_degradation,cer,5,0.000000,75.000000,0.077629,7.762877,0.003000,0.945286,25
-cnn_augmented,CNN augmented-trained,pixel_loss,exact_match_accuracy,7,0.000000,40.000000,0.937437,93.743750,0.980000,0.751000,40
-cnn_augmented,CNN augmented-trained,pixel_loss,character_accuracy,7,0.000000,40.000000,0.989670,98.966969,0.997000,0.956571,40
-cnn_augmented,CNN augmented-trained,pixel_loss,cer,7,0.000000,40.000000,0.010366,1.036594,0.003000,0.043714,40
-cnn_augmented,CNN augmented-trained,threshold_error,exact_match_accuracy,9,-40.000000,40.000000,0.525563,52.556250,0.922000,0.000000,30
-cnn_augmented,CNN augmented-trained,threshold_error,character_accuracy,9,-40.000000,40.000000,0.764670,76.466969,0.987143,0.107714,40
-cnn_augmented,CNN augmented-trained,threshold_error,cer,9,-40.000000,40.000000,0.236214,23.621444,0.012857,0.893571,40
-cnn_augmented,CNN augmented-trained,noise_background,exact_match_accuracy,7,0.000000,20.000000,0.625400,62.540000,0.980000,0.000000,20
-cnn_augmented,CNN augmented-trained,noise_background,character_accuracy,7,0.000000,20.000000,0.820025,82.002477,0.997000,0.197143,20
-cnn_augmented,CNN augmented-trained,noise_background,cer,7,0.000000,20.000000,0.181350,18.135023,0.003000,0.805857,20
-cnn_augmented,CNN augmented-trained,noise_full,exact_match_accuracy,7,0.000000,20.000000,0.957325,95.732500,0.980000,0.861000,20
-cnn_augmented,CNN augmented-trained,noise_full,character_accuracy,7,0.000000,20.000000,0.993022,99.302157,0.997000,0.976429,20
-cnn_augmented,CNN augmented-trained,noise_full,cer,7,0.000000,20.000000,0.007032,0.703205,0.003000,0.023714,20
-cnn_augmented,CNN augmented-trained,occlusion_white,exact_match_accuracy,6,0.000000,30.000000,0.962250,96.225000,0.980000,0.945000,30
-cnn_augmented,CNN augmented-trained,occlusion_white,character_accuracy,6,0.000000,30.000000,0.994250,99.425017,0.997000,0.991286,30
-cnn_augmented,CNN augmented-trained,occlusion_white,cer,6,0.000000,30.000000,0.005797,0.579750,0.003000,0.008714,30
-cnn_augmented,CNN augmented-trained,occlusion_black,exact_match_accuracy,6,0.000000,30.000000,0.414333,41.433333,0.980000,0.001000,30
-cnn_augmented,CNN augmented-trained,occlusion_black,character_accuracy,6,0.000000,30.000000,0.692893,69.289292,0.997000,0.310714,30
-cnn_augmented,CNN augmented-trained,occlusion_black,cer,6,0.000000,30.000000,0.307405,30.740467,0.003000,0.689857,30
-cnn_augmented,CNN augmented-trained,erosion,exact_match_accuracy,4,0.000000,3.000000,0.846667,84.666667,0.980000,0.659000,2
-cnn_augmented,CNN augmented-trained,erosion,character_accuracy,4,0.000000,3.000000,0.973071,97.307133,0.997000,0.938714,2
-cnn_augmented,CNN augmented-trained,erosion,cer,4,0.000000,3.000000,0.027072,2.707167,0.003000,0.061429,2
-cnn_augmented,CNN augmented-trained,dilation,exact_match_accuracy,4,0.000000,3.000000,0.494667,49.466667,0.980000,0.000000,3
-cnn_augmented,CNN augmented-trained,dilation,character_accuracy,4,0.000000,3.000000,0.710500,71.050000,0.997000,0.077714,3
-cnn_augmented,CNN augmented-trained,dilation,cer,4,0.000000,3.000000,0.289738,28.973817,0.003000,0.922857,3
+ocr,OCR (Tesseract LSTM),blur,exact_match_accuracy,6,0.000000,3.000000,0.798500,79.850000,0.876000,0.453000,3
+ocr,OCR (Tesseract LSTM),blur,character_accuracy,6,0.000000,3.000000,0.966095,96.609525,0.985714,0.877429,3
+ocr,OCR (Tesseract LSTM),blur,cer,6,0.000000,3.000000,0.042333,4.233325,0.021143,0.141714,3
+ocr,OCR (Tesseract LSTM),resize_degradation,exact_match_accuracy,5,0.000000,75.000000,0.858100,85.810000,0.876000,0.604000,25
+ocr,OCR (Tesseract LSTM),resize_degradation,character_accuracy,5,0.000000,75.000000,0.981881,98.188067,0.985714,0.932286,25
+ocr,OCR (Tesseract LSTM),resize_degradation,cer,5,0.000000,75.000000,0.024786,2.478580,0.021143,0.082143,25
+ocr,OCR (Tesseract LSTM),pixel_loss,exact_match_accuracy,7,0.000000,40.000000,0.457750,45.775000,0.876000,0.077000,40
+ocr,OCR (Tesseract LSTM),pixel_loss,character_accuracy,7,0.000000,40.000000,0.859134,85.913406,0.985714,0.487429,40
+ocr,OCR (Tesseract LSTM),pixel_loss,cer,7,0.000000,40.000000,0.168330,16.833031,0.021143,0.543857,40
+ocr,OCR (Tesseract LSTM),threshold_error,exact_match_accuracy,9,-40.000000,40.000000,0.422687,42.268750,0.772000,0.000000,40
+ocr,OCR (Tesseract LSTM),threshold_error,character_accuracy,9,-40.000000,40.000000,0.649840,64.983950,0.973286,0.003429,40
+ocr,OCR (Tesseract LSTM),threshold_error,cer,9,-40.000000,40.000000,0.360598,36.059800,0.038571,0.997857,40
+ocr,OCR (Tesseract LSTM),noise_background,exact_match_accuracy,7,0.000000,20.000000,0.098100,9.810000,0.876000,0.000000,10
+ocr,OCR (Tesseract LSTM),noise_background,character_accuracy,7,0.000000,20.000000,0.164211,16.421082,0.985714,0.000000,10
+ocr,OCR (Tesseract LSTM),noise_background,cer,7,0.000000,20.000000,0.840204,84.020360,0.021143,1.000000,10
+ocr,OCR (Tesseract LSTM),noise_full,exact_match_accuracy,7,0.000000,20.000000,0.171050,17.105000,0.876000,0.000000,20
+ocr,OCR (Tesseract LSTM),noise_full,character_accuracy,7,0.000000,20.000000,0.280564,28.056418,0.985714,0.000857,20
+ocr,OCR (Tesseract LSTM),noise_full,cer,7,0.000000,20.000000,0.727821,72.782135,0.021143,0.999143,20
+ocr,OCR (Tesseract LSTM),occlusion_white,exact_match_accuracy,6,0.000000,30.000000,0.486583,48.658333,0.876000,0.097000,30
+ocr,OCR (Tesseract LSTM),occlusion_white,character_accuracy,6,0.000000,30.000000,0.891096,89.109550,0.985714,0.708572,30
+ocr,OCR (Tesseract LSTM),occlusion_white,cer,6,0.000000,30.000000,0.148798,14.879758,0.021143,0.379143,30
+ocr,OCR (Tesseract LSTM),occlusion_black,exact_match_accuracy,6,0.000000,30.000000,0.094333,9.433333,0.876000,0.000000,20
+ocr,OCR (Tesseract LSTM),occlusion_black,character_accuracy,6,0.000000,30.000000,0.511774,51.177383,0.985714,0.137857,30
+ocr,OCR (Tesseract LSTM),occlusion_black,cer,6,0.000000,30.000000,0.702298,70.229767,0.021143,1.137000,30
+ocr,OCR (Tesseract LSTM),erosion,exact_match_accuracy,4,0.000000,3.000000,0.330000,33.000000,0.876000,0.050000,3
+ocr,OCR (Tesseract LSTM),erosion,character_accuracy,4,0.000000,3.000000,0.777595,77.759517,0.985714,0.615857,3
+ocr,OCR (Tesseract LSTM),erosion,cer,4,0.000000,3.000000,0.260881,26.088100,0.021143,0.460143,3
+ocr,OCR (Tesseract LSTM),dilation,exact_match_accuracy,4,0.000000,3.000000,0.708000,70.800000,0.876000,0.334000,3
+ocr,OCR (Tesseract LSTM),dilation,character_accuracy,4,0.000000,3.000000,0.892524,89.252383,0.985714,0.603143,3
+ocr,OCR (Tesseract LSTM),dilation,cer,4,0.000000,3.000000,0.113833,11.383333,0.021143,0.403571,3
+cnn_clean,CNN 1 (tīri dati),blur,exact_match_accuracy,6,0.000000,3.000000,0.105250,10.525000,0.977000,0.000000,1
+cnn_clean,CNN 1 (tīri dati),blur,character_accuracy,6,0.000000,3.000000,0.233810,23.380967,0.996571,0.028143,3
+cnn_clean,CNN 1 (tīri dati),blur,cer,6,0.000000,3.000000,0.766417,76.641667,0.003571,0.971857,3
+cnn_clean,CNN 1 (tīri dati),resize_degradation,exact_match_accuracy,5,0.000000,75.000000,0.162833,16.283333,0.977000,0.000000,75
+cnn_clean,CNN 1 (tīri dati),resize_degradation,character_accuracy,5,0.000000,75.000000,0.215038,21.503817,0.996571,0.028714,25
+cnn_clean,CNN 1 (tīri dati),resize_degradation,cer,5,0.000000,75.000000,0.785081,78.508083,0.003571,0.971286,25
+cnn_clean,CNN 1 (tīri dati),pixel_loss,exact_match_accuracy,7,0.000000,40.000000,0.160875,16.087500,0.977000,0.000000,30
+cnn_clean,CNN 1 (tīri dati),pixel_loss,character_accuracy,7,0.000000,40.000000,0.421438,42.143756,0.996571,0.057000,40
+cnn_clean,CNN 1 (tīri dati),pixel_loss,cer,7,0.000000,40.000000,0.578982,57.898212,0.003571,0.943143,40
+cnn_clean,CNN 1 (tīri dati),threshold_error,exact_match_accuracy,9,-40.000000,40.000000,0.007750,0.775000,0.027000,0.000000,-40
+cnn_clean,CNN 1 (tīri dati),threshold_error,character_accuracy,9,-40.000000,40.000000,0.310152,31.015175,0.569571,0.027000,30
+cnn_clean,CNN 1 (tīri dati),threshold_error,cer,9,-40.000000,40.000000,0.691268,69.126787,0.431571,0.973571,30
+cnn_clean,CNN 1 (tīri dati),noise_background,exact_match_accuracy,7,0.000000,20.000000,0.024425,2.442500,0.977000,0.000000,1
+cnn_clean,CNN 1 (tīri dati),noise_background,character_accuracy,7,0.000000,20.000000,0.044139,4.413942,0.996571,0.018286,15
+cnn_clean,CNN 1 (tīri dati),noise_background,cer,7,0.000000,20.000000,0.956572,95.657155,0.003571,0.982286,15
+cnn_clean,CNN 1 (tīri dati),noise_full,exact_match_accuracy,7,0.000000,20.000000,0.024425,2.442500,0.977000,0.000000,1
+cnn_clean,CNN 1 (tīri dati),noise_full,character_accuracy,7,0.000000,20.000000,0.047357,4.735735,0.996571,0.019286,10
+cnn_clean,CNN 1 (tīri dati),noise_full,cer,7,0.000000,20.000000,0.953361,95.336050,0.003571,0.981571,10
+cnn_clean,CNN 1 (tīri dati),occlusion_white,exact_match_accuracy,6,0.000000,30.000000,0.204250,20.425000,0.977000,0.000000,30
+cnn_clean,CNN 1 (tīri dati),occlusion_white,character_accuracy,6,0.000000,30.000000,0.613964,61.396417,0.996571,0.155428,30
+cnn_clean,CNN 1 (tīri dati),occlusion_white,cer,6,0.000000,30.000000,0.387571,38.757133,0.003571,0.845000,30
+cnn_clean,CNN 1 (tīri dati),occlusion_black,exact_match_accuracy,6,0.000000,30.000000,0.082000,8.200000,0.977000,0.000000,10
+cnn_clean,CNN 1 (tīri dati),occlusion_black,character_accuracy,6,0.000000,30.000000,0.328643,32.864283,0.996571,0.075286,10
+cnn_clean,CNN 1 (tīri dati),occlusion_black,cer,6,0.000000,30.000000,0.671976,67.197625,0.003571,0.925286,10
+cnn_clean,CNN 1 (tīri dati),erosion,exact_match_accuracy,4,0.000000,3.000000,0.162833,16.283333,0.977000,0.000000,1
+cnn_clean,CNN 1 (tīri dati),erosion,character_accuracy,4,0.000000,3.000000,0.221714,22.171417,0.996571,0.036286,2
+cnn_clean,CNN 1 (tīri dati),erosion,cer,4,0.000000,3.000000,0.778500,77.849983,0.003571,0.963857,2
+cnn_clean,CNN 1 (tīri dati),dilation,exact_match_accuracy,4,0.000000,3.000000,0.165500,16.550000,0.977000,0.000000,2
+cnn_clean,CNN 1 (tīri dati),dilation,character_accuracy,4,0.000000,3.000000,0.402476,40.247600,0.996571,0.063429,3
+cnn_clean,CNN 1 (tīri dati),dilation,cer,4,0.000000,3.000000,0.597809,59.780950,0.003571,0.936714,3
+cnn_augmented,CNN 2 (augmentēti dati),blur,exact_match_accuracy,6,0.000000,3.000000,0.664000,66.400000,0.988000,0.000000,3
+cnn_augmented,CNN 2 (augmentēti dati),blur,character_accuracy,6,0.000000,3.000000,0.808953,80.895258,0.998286,0.064143,3
+cnn_augmented,CNN 2 (augmentēti dati),blur,cer,6,0.000000,3.000000,0.191357,19.135725,0.001857,0.936143,3
+cnn_augmented,CNN 2 (augmentēti dati),resize_degradation,exact_match_accuracy,5,0.000000,75.000000,0.905033,90.503333,0.988000,0.002000,25
+cnn_augmented,CNN 2 (augmentēti dati),resize_degradation,character_accuracy,5,0.000000,75.000000,0.954138,95.413800,0.998286,0.378714,25
+cnn_augmented,CNN 2 (augmentēti dati),resize_degradation,cer,5,0.000000,75.000000,0.046043,4.604307,0.001857,0.622000,25
+cnn_augmented,CNN 2 (augmentēti dati),pixel_loss,exact_match_accuracy,7,0.000000,40.000000,0.968125,96.812500,0.988000,0.887000,40
+cnn_augmented,CNN 2 (augmentēti dati),pixel_loss,character_accuracy,7,0.000000,40.000000,0.994893,99.489294,0.998286,0.981429,40
+cnn_augmented,CNN 2 (augmentēti dati),pixel_loss,cer,7,0.000000,40.000000,0.005232,0.523219,0.001857,0.018571,40
+cnn_augmented,CNN 2 (augmentēti dati),threshold_error,exact_match_accuracy,9,-40.000000,40.000000,0.567250,56.725000,0.977000,0.000000,30
+cnn_augmented,CNN 2 (augmentēti dati),threshold_error,character_accuracy,9,-40.000000,40.000000,0.787723,78.772331,0.996286,0.126714,40
+cnn_augmented,CNN 2 (augmentēti dati),threshold_error,cer,9,-40.000000,40.000000,0.213295,21.329463,0.003714,0.874857,40
+cnn_augmented,CNN 2 (augmentēti dati),noise_background,exact_match_accuracy,7,0.000000,20.000000,0.608700,60.870000,0.988000,0.000000,20
+cnn_augmented,CNN 2 (augmentēti dati),noise_background,character_accuracy,7,0.000000,20.000000,0.798779,79.877855,0.998286,0.180000,20
+cnn_augmented,CNN 2 (augmentēti dati),noise_background,cer,7,0.000000,20.000000,0.202257,20.225722,0.001857,0.823000,20
+cnn_augmented,CNN 2 (augmentēti dati),noise_full,exact_match_accuracy,7,0.000000,20.000000,0.961700,96.170000,0.988000,0.852000,20
+cnn_augmented,CNN 2 (augmentēti dati),noise_full,character_accuracy,7,0.000000,20.000000,0.993746,99.374630,0.998286,0.974714,20
+cnn_augmented,CNN 2 (augmentēti dati),noise_full,cer,7,0.000000,20.000000,0.006468,0.646795,0.001857,0.025429,20
+cnn_augmented,CNN 2 (augmentēti dati),occlusion_white,exact_match_accuracy,6,0.000000,30.000000,0.979167,97.916667,0.988000,0.970000,30
+cnn_augmented,CNN 2 (augmentēti dati),occlusion_white,character_accuracy,6,0.000000,30.000000,0.996738,99.673817,0.998286,0.995143,30
+cnn_augmented,CNN 2 (augmentēti dati),occlusion_white,cer,6,0.000000,30.000000,0.003405,0.340483,0.001857,0.005000,30
+cnn_augmented,CNN 2 (augmentēti dati),occlusion_black,exact_match_accuracy,6,0.000000,30.000000,0.417917,41.791667,0.988000,0.000000,30
+cnn_augmented,CNN 2 (augmentēti dati),occlusion_black,character_accuracy,6,0.000000,30.000000,0.697667,69.766675,0.998286,0.326286,30
+cnn_augmented,CNN 2 (augmentēti dati),occlusion_black,cer,6,0.000000,30.000000,0.302738,30.273808,0.001857,0.675000,30
+cnn_augmented,CNN 2 (augmentēti dati),erosion,exact_match_accuracy,4,0.000000,3.000000,0.937000,93.700000,0.988000,0.852000,2
+cnn_augmented,CNN 2 (augmentēti dati),erosion,character_accuracy,4,0.000000,3.000000,0.989500,98.950017,0.998286,0.975143,2
+cnn_augmented,CNN 2 (augmentēti dati),erosion,cer,4,0.000000,3.000000,0.010690,1.069033,0.001857,0.025143,2
+cnn_augmented,CNN 2 (augmentēti dati),dilation,exact_match_accuracy,4,0.000000,3.000000,0.563667,56.366667,0.988000,0.000000,3
+cnn_augmented,CNN 2 (augmentēti dati),dilation,character_accuracy,4,0.000000,3.000000,0.794429,79.442883,0.998286,0.202571,3
+cnn_augmented,CNN 2 (augmentēti dati),dilation,cer,4,0.000000,3.000000,0.205929,20.592850,0.001857,0.798286,3

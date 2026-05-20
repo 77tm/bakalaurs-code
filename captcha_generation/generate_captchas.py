@@ -11,6 +11,7 @@ import argparse
 import csv
 import hashlib
 import random
+import shutil
 import string
 from dataclasses import dataclass
 from pathlib import Path
@@ -20,7 +21,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 
-DEFAULT_CHARSET = string.ascii_letters
+DEFAULT_CHARSET = string.ascii_letters.replace("l", "")
 DEFAULT_LABEL_LENGTH = 7
 DEFAULT_IMAGE_SIZE = (280, 80)
 DEFAULT_FONT_SIZE = 36
@@ -511,6 +512,15 @@ def write_metadata(out_dir: Path, rows: list[dict[str, str]]) -> None:
         writer.writerows(rows)
 
 
+def clear_generated_outputs(out_dir: Path) -> None:
+    for path in [out_dir / "clean", out_dir / "degraded"]:
+        if path.exists():
+            shutil.rmtree(path)
+    metadata_path = out_dir / "metadata.csv"
+    if metadata_path.exists():
+        metadata_path.unlink()
+
+
 def generate_dataset(args: argparse.Namespace) -> None:
     out_dir = Path(args.out)
     labels = load_or_create_labels(
@@ -521,6 +531,7 @@ def generate_dataset(args: argparse.Namespace) -> None:
     )
     labels = validate_labels(labels)
     font = load_font(args.font_path, args.font_size)
+    clear_generated_outputs(out_dir)
 
     degraded_root = out_dir / "degraded"
     metadata_rows: list[dict[str, str]] = []

@@ -5,7 +5,7 @@ from __future__ import annotations
 import string
 
 
-VALID_OUTPUT_CHARS = set(string.ascii_letters)
+VALID_OUTPUT_CHARS = set(string.ascii_letters.replace("l", ""))
 
 
 def normalize_prediction(raw_prediction: str) -> tuple[str, int]:

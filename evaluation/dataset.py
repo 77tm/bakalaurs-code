@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 EXPECTED_LABEL_LENGTH = 7
-VALID_CHARS = set(string.ascii_letters)
+VALID_CHARS = set(string.ascii_letters.replace("l", ""))
 
 
 @dataclass(frozen=True)
@@ -45,7 +45,7 @@ def validate_label(label: str) -> None:
     if len(label) != EXPECTED_LABEL_LENGTH:
         raise ValueError(f"Expected {EXPECTED_LABEL_LENGTH}-character label, got {label!r}")
     if any(ch not in VALID_CHARS for ch in label):
-        raise ValueError(f"Label must contain ASCII letters only, got {label!r}")
+        raise ValueError(f"Label must contain allowed ASCII letters only, got {label!r}")
 
 
 def discover_dataset(

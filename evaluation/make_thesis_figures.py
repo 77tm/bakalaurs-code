@@ -25,21 +25,29 @@ class RunSpec:
 
 
 DEFAULT_RUNS = (
-    RunSpec("ocr", "OCR Tesseract LSTM", Path("results/ocr/tesseract_lstm")),
-    RunSpec("cnn_clean", "CNN clean-trained", Path("results/cnn/full_image_clean_eval")),
-    RunSpec("cnn_augmented", "CNN augmented-trained", Path("results/cnn/full_image_augmented_eval")),
+    RunSpec("ocr", "OCR (Tesseract LSTM)", Path("results/ocr/tesseract_lstm")),
+    RunSpec("cnn_clean", "CNN 1 (tīri dati)", Path("results/cnn/full_image_clean_eval")),
+    RunSpec("cnn_augmented", "CNN 2 (augmentēti dati)", Path("results/cnn/full_image_augmented_eval")),
 )
 
+METHOD_KEYS = ["ocr", "cnn_clean", "cnn_augmented"]
+
 METHOD_COLORS = {
-    "ocr": "#4C78A8",
-    "cnn_clean": "#F58518",
-    "cnn_augmented": "#54A24B",
+    "ocr": "#0072B2",
+    "cnn_clean": "#D55E00",
+    "cnn_augmented": "#009E73",
 }
 
 METHOD_MARKERS = {
     "ocr": "o",
-    "cnn_clean": "s",
+    "cnn_clean": "D",
     "cnn_augmented": "^",
+}
+
+METHOD_TICK_LABELS = {
+    "ocr": "OCR\n(Tesseract LSTM)",
+    "cnn_clean": "CNN 1\n(tīri dati)",
+    "cnn_augmented": "CNN 2\n(augmentēti dati)",
 }
 
 DEGRADATION_ORDER = [
@@ -57,30 +65,43 @@ DEGRADATION_ORDER = [
 ]
 
 DEGRADATION_LABELS = {
-    "clean": "Clean",
-    "blur": "Blur",
-    "resize_degradation": "Resize",
-    "pixel_loss": "Pixel loss",
-    "threshold_error": "Threshold error",
-    "noise_background": "Background noise",
-    "noise_full": "Full-image noise",
-    "occlusion_white": "White occlusion",
-    "occlusion_black": "Black occlusion",
-    "erosion": "Erosion",
-    "dilation": "Dilation",
+    "clean": "Tīrs attēls",
+    "blur": "Aizmiglojums",
+    "resize_degradation": "Izšķirtspējas samazināšana",
+    "pixel_loss": "Pikseļu zudums",
+    "threshold_error": "Sliekšņošanas kļūda",
+    "noise_background": "Fona troksnis",
+    "noise_full": "Pilna attēla troksnis",
+    "occlusion_white": "Balta aizsegšana",
+    "occlusion_black": "Melna aizsegšana",
+    "erosion": "Erozija",
+    "dilation": "Dilatācija",
+}
+
+SHORT_DEGRADATION_LABELS = {
+    "blur": "Aizm",
+    "resize_degradation": "Izšķ",
+    "pixel_loss": "Pik",
+    "threshold_error": "Sl",
+    "noise_background": "Fon",
+    "noise_full": "Trok",
+    "occlusion_white": "Bal",
+    "occlusion_black": "Mel",
+    "erosion": "Ero",
+    "dilation": "Dil",
 }
 
 X_AXIS_LABELS = {
-    "blur": "Gaussian blur radius",
-    "resize_degradation": "Downscale kept (%)",
-    "pixel_loss": "Foreground pixels removed (%)",
-    "threshold_error": "Threshold delta from 128",
-    "noise_background": "Background pixels corrupted (%)",
-    "noise_full": "All pixels corrupted (%)",
-    "occlusion_white": "Text area covered (%)",
-    "occlusion_black": "Text area covered (%)",
-    "erosion": "Erosion level",
-    "dilation": "Dilation level",
+    "blur": "Gausa aizmiglojuma rādiuss",
+    "resize_degradation": "Saglabātā izšķirtspēja (%)",
+    "pixel_loss": "Noņemto priekšplāna pikseļu īpatsvars (%)",
+    "threshold_error": "Sliekšņa nobīde no 128",
+    "noise_background": "Bojāto fona pikseļu īpatsvars (%)",
+    "noise_full": "Bojāto attēla pikseļu īpatsvars (%)",
+    "occlusion_white": "Aizsegtās teksta zonas īpatsvars (%)",
+    "occlusion_black": "Aizsegtās teksta zonas īpatsvars (%)",
+    "erosion": "Erozijas līmenis",
+    "dilation": "Dilatācijas līmenis",
 }
 
 NUMERIC_FIELDS = [
@@ -108,9 +129,42 @@ LONG_FIELDNAMES = [
 ]
 
 METRIC_LABELS = {
-    "exact_match_accuracy": "Exact CAPTCHA accuracy",
-    "character_accuracy": "Character accuracy",
-    "cer": "Character error rate",
+    "exact_match_accuracy": "Pilnas CAPTCHA atbildes precizitāte",
+    "character_accuracy": "Rakstzīmju precizitāte",
+    "cer": "Rakstzīmju kļūdu līmenis",
+}
+
+OPERATION_LABELS = {
+    "substitution": "Aizvietošana",
+    "insertion": "Ievietošana",
+    "deletion": "Dzēšana",
+}
+
+SUMMARY_COLUMN_LABELS = {
+    "method": "metode",
+    "n": "attēlu skaits",
+    "degradation": "degradācija",
+    "intensity": "intensitāte",
+    "target_char": "pareizā rakstzīme",
+    "predicted_char": "prognozētā rakstzīme",
+    "operation": "kļūdas tips",
+    "count": "skaits",
+    "exact_match_accuracy": "pilnas atbildes precizitāte",
+    "character_accuracy": "rakstzīmju precizitāte",
+    "cer": "rakstzīmju kļūdu līmenis",
+    "mean_edit_distance": "vidējais rediģēšanas attālums",
+    "baseline_intensity": "bāzes intensitāte",
+    "worst_intensity": "sliktākā intensitāte",
+    "exact_drop_pp": "pilnas atbildes kritums, proc. punkti",
+    "character_drop_pp": "rakstzīmju precizitātes kritums, proc. punkti",
+    "clean_to_worst_exact_drop_pp": "kritums pret tīru attēlu, proc. punkti",
+    "clean_to_worst_character_drop_pp": "rakstzīmju kritums pret tīru attēlu, proc. punkti",
+    "robustness_auc_percent": "robustuma AUC (%)",
+    "baseline_value": "bāzes vērtība",
+    "worst_value": "sliktākā vērtība",
+    "left_method": "salīdzināmā metode",
+    "right_method": "bāzes metode",
+    "delta_pp": "starpība, proc. punkti",
 }
 
 BOOTSTRAP_METRICS = ["exact_match_accuracy", "character_accuracy", "cer"]
@@ -155,11 +209,12 @@ def main() -> None:
     out_dir = args.out
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "intensity_curves").mkdir(exist_ok=True)
+    (out_dir / "degradation_charts").mkdir(exist_ok=True)
 
     runs = [
-        RunSpec("ocr", "OCR Tesseract LSTM", args.ocr_dir),
-        RunSpec("cnn_clean", "CNN clean-trained", args.cnn_clean_dir),
-        RunSpec("cnn_augmented", "CNN augmented-trained", args.cnn_augmented_dir),
+        RunSpec("ocr", "OCR (Tesseract LSTM)", args.ocr_dir),
+        RunSpec("cnn_clean", "CNN 1 (tīri dati)", args.cnn_clean_dir),
+        RunSpec("cnn_augmented", "CNN 2 (augmentēti dati)", args.cnn_augmented_dir),
     ]
     rows = load_all_summaries(runs)
     confusions = load_all_confusions(runs)
@@ -220,7 +275,7 @@ def main() -> None:
         plt,
         drops,
         "exact_drop_pp",
-        "Exact-Match Accuracy Drop From Family Baseline To Worst Intensity",
+        "Pilnas CAPTCHA atbildes precizitātes kritums no degradācijas bāzlīmeņa līdz sliktākajai intensitātei",
         "exact_accuracy_drop_by_degradation",
         out_dir,
         args.image_format,
@@ -230,7 +285,7 @@ def main() -> None:
         plt,
         drops,
         "clean_to_worst_exact_drop_pp",
-        "Exact-Match Accuracy Drop From Clean Baseline To Worst Intensity",
+        "Pilnas CAPTCHA atbildes precizitātes kritums no tīra attēla līdz sliktākajai intensitātei",
         "clean_to_worst_exact_accuracy_drop_by_degradation",
         out_dir,
         args.image_format,
@@ -241,6 +296,7 @@ def main() -> None:
     plot_condition_heatmap(plt, comparison_rows, "cer", out_dir, args.image_format, args.dpi)
     plot_top_substitutions(plt, confusions, out_dir, args.image_format, args.dpi)
     plot_intensity_curves(plt, comparison_rows, ci_lookup, out_dir, args.image_format, args.dpi)
+    plot_degradation_metric_charts(plt, comparison_rows, ci_lookup, out_dir, args.image_format, args.dpi)
     plot_metric_grids(plt, comparison_rows, ci_lookup, out_dir, args.image_format, args.dpi)
 
     write_thesis_summary(
@@ -283,19 +339,32 @@ def configure_matplotlib(cache_dir: Path) -> Any:
 
     plt.rcParams.update(
         {
-            "figure.facecolor": "white",
-            "axes.facecolor": "white",
+            "figure.facecolor": "#FFFFFF",
+            "axes.facecolor": "#FFFFFF",
             "axes.edgecolor": "#333333",
             "axes.grid": True,
             "axes.axisbelow": True,
-            "grid.color": "#DDDDDD",
-            "grid.linewidth": 0.7,
+            "grid.color": "#E6E6E6",
+            "grid.linewidth": 0.75,
+            "grid.alpha": 1.0,
             "axes.spines.top": False,
             "axes.spines.right": False,
-            "font.size": 10,
-            "axes.titlesize": 13,
-            "axes.labelsize": 10,
+            "font.size": 13,
+            "axes.titlesize": 15.5,
+            "axes.titleweight": "normal",
+            "axes.labelsize": 13,
+            "axes.labelcolor": "#111827",
+            "xtick.color": "#111827",
+            "ytick.color": "#111827",
+            "xtick.labelsize": 11.5,
+            "ytick.labelsize": 11.5,
+            "figure.titlesize": 16,
+            "figure.titleweight": "normal",
             "legend.frameon": False,
+            "legend.fontsize": 11.5,
+            "lines.solid_capstyle": "round",
+            "lines.solid_joinstyle": "round",
+            "patch.linewidth": 0.6,
             "savefig.bbox": "tight",
         }
     )
@@ -615,16 +684,16 @@ def write_top_confusions(out_dir: Path, confusions: list[dict[str, Any]]) -> lis
         ["method_key", "method", "degradation", "intensity", "target_char", "predicted_char", "operation", "count"],
     )
 
-    lines = ["# Top Character Confusions", ""]
-    for method_key in ["ocr", "cnn_clean", "cnn_augmented"]:
+    lines = ["# Biežākās rakstzīmju kļūdas", ""]
+    for method_key in METHOD_KEYS:
         method_rows = [row for row in confusions if row["method_key"] == method_key]
         if not method_rows:
             continue
         label = method_rows[0]["method"]
-        lines.extend([f"## {label}", "", "### All Operations", ""])
+        lines.extend([f"## {label}", "", "### Visas kļūdas", ""])
         lines.append(markdown_table(sorted(method_rows, key=lambda row: -row["count"])[:15]))
         substitutions = [row for row in method_rows if row["operation"] == "substitution"]
-        lines.extend(["", "### Substitutions Only", ""])
+        lines.extend(["", "### Tikai aizvietošanas kļūdas", ""])
         lines.append(markdown_table(sorted(substitutions, key=lambda row: -row["count"])[:15]))
         lines.append("")
 
@@ -634,14 +703,30 @@ def write_top_confusions(out_dir: Path, confusions: list[dict[str, Any]]) -> lis
 
 def markdown_table(rows: list[dict[str, Any]]) -> str:
     if not rows:
-        return "_No rows._"
+        return "_Nav rindu._"
     columns = ["degradation", "intensity", "target_char", "predicted_char", "operation", "count"]
+    headers = {
+        "degradation": "degradācija",
+        "intensity": "intensitāte",
+        "target_char": "pareizā rakstzīme",
+        "predicted_char": "prognozētā rakstzīme",
+        "operation": "kļūdas tips",
+        "count": "skaits",
+    }
     output = [
-        "| " + " | ".join(columns) + " |",
+        "| " + " | ".join(headers[column] for column in columns) + " |",
         "| " + " | ".join(["---"] * len(columns)) + " |",
     ]
     for row in rows:
-        output.append("| " + " | ".join(str(row[column]) for column in columns) + " |")
+        values = []
+        for column in columns:
+            if column == "degradation":
+                values.append(DEGRADATION_LABELS.get(str(row[column]), str(row[column])))
+            elif column == "operation":
+                values.append(OPERATION_LABELS.get(str(row[column]), str(row[column])))
+            else:
+                values.append(str(row[column]))
+        output.append("| " + " | ".join(values) + " |")
     return "\n".join(output)
 
 
@@ -654,33 +739,41 @@ def plot_overall_accuracy(
     dpi: int,
 ) -> None:
     data = sorted(overall_rows(rows), key=lambda row: method_sort_key(row["method_key"]))
-    methods = [row["method"] for row in data]
+    rows_by_method = {row["method_key"]: row for row in data}
     metrics = ["exact_match_accuracy", "character_accuracy"]
-    width = 0.34
-    x = list(range(len(methods)))
+    width = 0.24
+    x = list(range(len(metrics)))
 
-    fig, ax = plt.subplots(figsize=(8.5, 4.8))
-    for index, metric in enumerate(metrics):
-        offset = (index - 0.5) * width
-        values = [row[metric] * 100 for row in data]
-        yerr = asymmetric_error_bars(data, ci_lookup, metric)
+    fig, ax = plt.subplots(figsize=(9.8, 5.6))
+    for index, method_key in enumerate(METHOD_KEYS):
+        row = rows_by_method[method_key]
+        offset = (index - 1) * width
+        values = [row[metric] * 100 for metric in metrics]
+        yerr = [
+            [single_error_bar(row, ci_lookup, metric)[0] for metric in metrics],
+            [single_error_bar(row, ci_lookup, metric)[1] for metric in metrics],
+        ]
         bars = ax.bar(
             [pos + offset for pos in x],
             values,
             width=width,
-            label=METRIC_LABELS[metric],
-            color=["#6BAED6", "#74C476"][index],
+            label=row["method"],
+            color=METHOD_COLORS[method_key],
+            edgecolor="#FFFFFF",
+            linewidth=0.6,
             yerr=yerr,
             capsize=3,
-            error_kw={"elinewidth": 1.0, "capthick": 1.0, "ecolor": "#333333"},
+            error_kw={"elinewidth": 1.0, "capthick": 1.0, "ecolor": "#374151"},
         )
         annotate_bars(ax, bars, suffix="%")
 
-    ax.set_title("Overall Recognition Accuracy Across All Conditions")
-    ax.set_ylabel("Accuracy (%)")
-    ax.set_xticks(x, methods, rotation=10, ha="right")
+    ax.set_title("Kopējā atpazīšanas precizitāte visos apstākļos")
+    ax.set_ylabel("Precizitāte (%)")
+    ax.set_xticks(x, ["Pilnas CAPTCHA\natbildes precizitāte", "Rakstzīmju\nprecizitāte"], rotation=0, ha="center")
     ax.set_ylim(0, 105)
-    ax.legend(loc="upper right")
+    format_percent_axis(ax, "y")
+    ax.grid(axis="y")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=3)
     save_figure(fig, out_dir / f"overall_accuracy_comparison.{image_format}", dpi)
 
 
@@ -693,7 +786,7 @@ def plot_clean_baseline(
     dpi: int,
 ) -> None:
     data = sorted(clean_rows(rows), key=lambda row: method_sort_key(row["method_key"]))
-    fig, ax = plt.subplots(figsize=(8.5, 4.8))
+    fig, ax = plt.subplots(figsize=(9.4, 5.5))
     x = list(range(len(data)))
     values = [row["exact_match_accuracy"] * 100 for row in data]
     yerr = asymmetric_error_bars(data, ci_lookup, "exact_match_accuracy")
@@ -701,44 +794,51 @@ def plot_clean_baseline(
         x,
         values,
         color=[METHOD_COLORS[row["method_key"]] for row in data],
+        edgecolor="#FFFFFF",
+        linewidth=0.6,
         yerr=yerr,
         capsize=3,
-        error_kw={"elinewidth": 1.0, "capthick": 1.0, "ecolor": "#333333"},
+        error_kw={"elinewidth": 1.0, "capthick": 1.0, "ecolor": "#374151"},
     )
     annotate_bars(ax, bars, suffix="%")
-    ax.set_title("Clean CAPTCHA Baseline Exact-Match Accuracy")
-    ax.set_ylabel("Exact CAPTCHA accuracy (%)")
-    ax.set_xticks(x, [row["method"] for row in data], rotation=10, ha="right")
+    ax.set_title("Tīro CAPTCHA attēlu pilnas atbildes precizitāte")
+    ax.set_ylabel("Pilnas CAPTCHA atbildes precizitāte (%)")
+    ax.set_xticks(x, [method_tick_label(row["method_key"]) for row in data], rotation=0, ha="center")
     ax.set_ylim(0, 105)
+    format_percent_axis(ax, "y")
+    ax.grid(axis="y")
     save_figure(fig, out_dir / f"clean_baseline_accuracy.{image_format}", dpi)
 
 
 def plot_degradation_means(plt: Any, means: list[dict[str, Any]], metric: str, out_dir: Path, image_format: str, dpi: int) -> None:
     degradations = sorted({row["degradation"] for row in means}, key=degradation_sort_key)
-    methods = ["ocr", "cnn_clean", "cnn_augmented"]
     fig_height = max(5.5, len(degradations) * 0.55)
-    fig, ax = plt.subplots(figsize=(9.8, fig_height))
+    fig, ax = plt.subplots(figsize=(11.0, fig_height + 0.6))
     y = list(range(len(degradations)))
     height = 0.24
 
-    for index, method_key in enumerate(methods):
+    for index, method_key in enumerate(METHOD_KEYS):
         offset = (index - 1) * height
         values = [
             find_metric(means, method_key, degradation, metric) * 100
             for degradation in degradations
         ]
-        ax.barh(
+        bars = ax.barh(
             [pos + offset for pos in y],
             values,
             height=height,
             label=method_label(means, method_key),
             color=METHOD_COLORS[method_key],
+            edgecolor="#FFFFFF",
+            linewidth=0.6,
         )
 
-    ax.set_title(f"Mean Non-Baseline {METRIC_LABELS[metric]} By Degradation")
+    ax.set_title(f"Vidējā {METRIC_LABELS[metric].lower()} degradētajos apstākļos")
     ax.set_xlabel(f"{METRIC_LABELS[metric]} (%)")
     ax.set_yticks(y, [DEGRADATION_LABELS.get(item, item) for item in degradations])
     ax.set_xlim(0, 105)
+    format_percent_axis(ax, "x")
+    ax.grid(axis="x")
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=3)
     save_figure(fig, out_dir / f"mean_{metric}_by_degradation.{image_format}", dpi)
 
@@ -746,29 +846,32 @@ def plot_degradation_means(plt: Any, means: list[dict[str, Any]], metric: str, o
 def plot_robustness_auc(plt: Any, auc_rows: list[dict[str, Any]], metric: str, out_dir: Path, image_format: str, dpi: int) -> None:
     data = [row for row in auc_rows if row["metric"] == metric]
     degradations = sorted({row["degradation"] for row in data}, key=degradation_sort_key)
-    methods = ["ocr", "cnn_clean", "cnn_augmented"]
-    fig, ax = plt.subplots(figsize=(9.8, max(5.5, len(degradations) * 0.55)))
+    fig, ax = plt.subplots(figsize=(11.0, max(6.1, len(degradations) * 0.62)))
     y = list(range(len(degradations)))
     height = 0.24
 
-    for index, method_key in enumerate(methods):
+    for index, method_key in enumerate(METHOD_KEYS):
         offset = (index - 1) * height
         values = [
             find_auc(data, method_key, degradation, metric) * 100.0
             for degradation in degradations
         ]
-        ax.barh(
+        bars = ax.barh(
             [pos + offset for pos in y],
             values,
             height=height,
             label=method_label(data, method_key),
             color=METHOD_COLORS[method_key],
+            edgecolor="#FFFFFF",
+            linewidth=0.6,
         )
 
-    ax.set_title(f"Normalized Robustness AUC: {METRIC_LABELS[metric]}")
-    ax.set_xlabel("Area under intensity curve (%)")
+    ax.set_title(f"Normalizētais robustuma AUC: {METRIC_LABELS[metric]}")
+    ax.set_xlabel("Laukums zem intensitātes līknes (%)")
     ax.set_yticks(y, [DEGRADATION_LABELS.get(item, item) for item in degradations])
     ax.set_xlim(0, 105)
+    format_percent_axis(ax, "x")
+    ax.grid(axis="x")
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=3)
     save_figure(fig, out_dir / f"robustness_auc_{metric}.{image_format}", dpi)
 
@@ -784,45 +887,62 @@ def plot_drop_bars(
     dpi: int,
 ) -> None:
     degradations = sorted({row["degradation"] for row in drops}, key=degradation_sort_key)
-    methods = ["ocr", "cnn_clean", "cnn_augmented"]
-    fig, ax = plt.subplots(figsize=(9.8, max(5.5, len(degradations) * 0.55)))
+    fig, ax = plt.subplots(figsize=(11.0, max(6.1, len(degradations) * 0.62)))
     y = list(range(len(degradations)))
     height = 0.24
 
-    for index, method_key in enumerate(methods):
+    for index, method_key in enumerate(METHOD_KEYS):
         offset = (index - 1) * height
         values = [find_drop(drops, method_key, degradation, metric) for degradation in degradations]
-        ax.barh(
+        bars = ax.barh(
             [pos + offset for pos in y],
             values,
             height=height,
             label=method_label(drops, method_key),
             color=METHOD_COLORS[method_key],
+            edgecolor="#FFFFFF",
+            linewidth=0.6,
         )
 
     ax.set_title(title)
-    ax.set_xlabel("Drop in percentage points")
+    ax.set_xlabel("Kritums procentpunktos")
     ax.set_yticks(y, [DEGRADATION_LABELS.get(item, item) for item in degradations])
+    ax.grid(axis="x")
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=3)
     save_figure(fig, out_dir / f"{filename}.{image_format}", dpi)
 
 
 def plot_failure_modes(plt: Any, rows: list[dict[str, Any]], out_dir: Path, image_format: str, dpi: int) -> None:
     data = sorted(overall_rows(rows), key=lambda row: method_sort_key(row["method_key"]))
-    methods = [row["method"] for row in data]
-    x = list(range(len(data)))
-    subs = [row["substitution_rate"] * 100 for row in data]
-    inserts = [row["insertion_rate"] * 100 for row in data]
-    deletes = [row["deletion_rate"] * 100 for row in data]
+    rows_by_method = {row["method_key"]: row for row in data}
+    error_groups = [
+        ("substitution_rate", "Aizvietošana"),
+        ("insertion_rate", "Ievietošana"),
+        ("deletion_rate", "Dzēšana"),
+    ]
+    x = list(range(len(error_groups)))
+    width = 0.24
 
-    fig, ax = plt.subplots(figsize=(8.8, 4.8))
-    ax.bar(x, subs, label="Substitutions", color="#9ECAE1")
-    ax.bar(x, inserts, bottom=subs, label="Insertions", color="#FDBF6F")
-    ax.bar(x, deletes, bottom=[subs[i] + inserts[i] for i in x], label="Deletions", color="#A1D99B")
-    ax.set_title("Overall Character Error Composition")
-    ax.set_ylabel("Rate per target character (%)")
-    ax.set_xticks(x, methods, rotation=10, ha="right")
-    ax.legend(loc="upper right")
+    fig, ax = plt.subplots(figsize=(9.6, 5.5))
+    for index, method_key in enumerate(METHOD_KEYS):
+        row = rows_by_method[method_key]
+        offset = (index - 1) * width
+        values = [row[field] * 100 for field, _ in error_groups]
+        bars = ax.bar(
+            [pos + offset for pos in x],
+            values,
+            width=width,
+            label=row["method"],
+            color=METHOD_COLORS[method_key],
+            edgecolor="#FFFFFF",
+            linewidth=0.6,
+        )
+    ax.set_title("Kopējais rakstzīmju kļūdu sadalījums")
+    ax.set_ylabel("Kļūdu īpatsvars (%)")
+    ax.set_xticks(x, [label for _, label in error_groups], rotation=0, ha="center")
+    format_percent_axis(ax, "y")
+    ax.grid(axis="y")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=3)
     save_figure(fig, out_dir / f"failure_modes_overall.{image_format}", dpi)
 
 
@@ -835,49 +955,69 @@ def plot_condition_heatmap(plt: Any, rows: list[dict[str, Any]], metric: str, ou
         },
         key=lambda item: (degradation_sort_key(item[0]), intensity_sort_key(item[0], item[1])),
     )
-    methods = ["ocr", "cnn_clean", "cnn_augmented"]
     matrix: list[list[float]] = []
-    for method_key in methods:
+    for method_key in METHOD_KEYS:
         method_values = []
         for degradation, intensity in condition_keys:
             value = find_condition_metric(rows, method_key, degradation, intensity, metric)
             method_values.append(value * 100)
         matrix.append(method_values)
 
-    fig_width = max(12.0, len(condition_keys) * 0.34)
-    fig, ax = plt.subplots(figsize=(fig_width, 4.0))
+    fig_width = max(18.0, len(condition_keys) * 0.56)
+    fig, ax = plt.subplots(figsize=(fig_width, 5.1))
     cmap = "YlGn" if metric != "cer" else "YlOrRd"
     image = ax.imshow(matrix, aspect="auto", cmap=cmap, vmin=0, vmax=100)
     ax.grid(False)
-    ax.set_title(f"{METRIC_LABELS[metric]} By Condition")
-    ax.set_yticks(list(range(len(methods))), [method_label(rows, method) for method in methods])
+    ax.set_title(f"{METRIC_LABELS[metric]} dažādos eksperimenta apstākļos")
+    ax.set_yticks(list(range(len(METHOD_KEYS))), [method_label(rows, method) for method in METHOD_KEYS])
+    for tick_label, method_key in zip(ax.get_yticklabels(), METHOD_KEYS):
+        tick_label.set_color(METHOD_COLORS[method_key])
+        tick_label.set_fontweight("semibold")
     labels = [short_condition_label(degradation, intensity) for degradation, intensity in condition_keys]
-    ax.set_xticks(list(range(len(labels))), labels, rotation=70, ha="right", fontsize=8)
+    ax.set_xticks(list(range(len(labels))), labels, rotation=0, ha="center", fontsize=9.5)
+    ax.tick_params(axis="x", length=0, pad=6)
     colorbar = fig.colorbar(image, ax=ax, pad=0.01)
     colorbar.set_label(f"{METRIC_LABELS[metric]} (%)")
+    format_colorbar_percent(colorbar)
     save_figure(fig, out_dir / f"heatmap_{metric}_by_condition.{image_format}", dpi)
 
 
 def plot_top_substitutions(plt: Any, confusions: list[dict[str, Any]], out_dir: Path, image_format: str, dpi: int) -> None:
-    methods = ["ocr", "cnn_clean", "cnn_augmented"]
-    fig, axes = plt.subplots(1, len(methods), figsize=(15, 5.4), sharex=False)
-    if len(methods) == 1:
+    fig, axes = plt.subplots(1, len(METHOD_KEYS), figsize=(16.5, 6.1), sharex=False)
+    if len(METHOD_KEYS) == 1:
         axes = [axes]
-    for ax, method_key in zip(axes, methods):
-        rows = [
-            row
-            for row in confusions
-            if row["method_key"] == method_key and row["operation"] == "substitution"
-        ]
-        rows = sorted(rows, key=lambda row: -row["count"])[:10]
+    for ax, method_key in zip(axes, METHOD_KEYS):
+        rows = aggregate_substitution_pairs(confusions, method_key)[:10]
         labels = [f"{row['target_char']} -> {row['predicted_char']}" for row in rows][::-1]
         values = [row["count"] for row in rows][::-1]
-        ax.barh(list(range(len(values))), values, color=METHOD_COLORS[method_key])
+        ax.barh(list(range(len(values))), values, color=METHOD_COLORS[method_key], edgecolor="#FFFFFF", linewidth=0.6)
         ax.set_title(method_label(confusions, method_key))
         ax.set_yticks(list(range(len(labels))), labels)
-        ax.set_xlabel("Count")
-    fig.suptitle("Most Common Substitution Confusions", y=1.02)
+        ax.set_xlabel("Skaits")
+        ax.grid(axis="x")
+    fig.suptitle("Biežākās aizvietošanas kļūdas", y=1.02)
     save_figure(fig, out_dir / f"top_substitution_confusions.{image_format}", dpi)
+
+
+def aggregate_substitution_pairs(confusions: list[dict[str, Any]], method_key: str) -> list[dict[str, Any]]:
+    counts: dict[tuple[str, str], int] = defaultdict(int)
+    method = method_key
+    for row in confusions:
+        if row["method_key"] != method_key or row["operation"] != "substitution":
+            continue
+        counts[(row["target_char"], row["predicted_char"])] += int(row["count"])
+        method = row["method"]
+
+    return [
+        {
+            "method_key": method_key,
+            "method": method,
+            "target_char": target_char,
+            "predicted_char": predicted_char,
+            "count": count,
+        }
+        for (target_char, predicted_char), count in sorted(counts.items(), key=lambda item: (-item[1], item[0][0], item[0][1]))
+    ]
 
 
 def plot_intensity_curves(
@@ -893,11 +1033,33 @@ def plot_intensity_curves(
         key=degradation_sort_key,
     )
     for degradation in degradations:
-        fig, axes = plt.subplots(1, 3, figsize=(15.5, 4.6))
+        fig, axes = plt.subplots(1, 3, figsize=(18.0, 5.6))
         for ax, metric in zip(axes, ["exact_match_accuracy", "character_accuracy", "cer"]):
             plot_single_curve_axis(ax, rows, ci_lookup, degradation, metric)
-        fig.suptitle(f"{DEGRADATION_LABELS.get(degradation, degradation)} Intensity Curve", y=1.03)
+        fig.suptitle(f"{DEGRADATION_LABELS.get(degradation, degradation)} intensitātes līkne", y=1.03)
         save_figure(fig, out_dir / "intensity_curves" / f"{degradation}.{image_format}", dpi)
+
+
+def plot_degradation_metric_charts(
+    plt: Any,
+    rows: list[dict[str, Any]],
+    ci_lookup: dict[tuple[str, str, str], dict[str, Any]],
+    out_dir: Path,
+    image_format: str,
+    dpi: int,
+) -> None:
+    degradations = sorted(
+        {row["degradation"] for row in rows if row["degradation"] not in {"overall", "clean"}},
+        key=degradation_sort_key,
+    )
+    chart_dir = out_dir / "degradation_charts"
+    clear_directory_files(chart_dir)
+    for degradation in degradations:
+        metric = "exact_match_accuracy"
+        fig, ax = plt.subplots(figsize=(9.8, 6.0))
+        plot_single_curve_axis(ax, rows, ci_lookup, degradation, metric)
+        ax.set_title(f"{DEGRADATION_LABELS.get(degradation, degradation)}: {METRIC_LABELS[metric].lower()}")
+        save_figure(fig, chart_dir / f"{degradation}_{metric}.{image_format}", dpi)
 
 
 def plot_metric_grids(
@@ -915,16 +1077,16 @@ def plot_metric_grids(
         )
         columns = 2
         row_count = math.ceil(len(degradations) / columns)
-        fig, axes = plt.subplots(row_count, columns, figsize=(15, row_count * 3.15))
+        fig, axes = plt.subplots(row_count, columns, figsize=(17.2, row_count * 3.8))
         flat_axes = [axis for row_axes in axes for axis in row_axes]
         for ax, degradation in zip(flat_axes, degradations):
             plot_single_curve_axis(ax, rows, ci_lookup, degradation, metric, compact=True)
-            ax.set_title(DEGRADATION_LABELS.get(degradation, degradation), fontsize=11)
+            ax.set_title(DEGRADATION_LABELS.get(degradation, degradation), fontsize=14)
         for ax in flat_axes[len(degradations) :]:
             ax.axis("off")
         handles, labels = flat_axes[0].get_legend_handles_labels()
         fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.5, -0.005), ncol=3)
-        fig.suptitle(f"{METRIC_LABELS[metric]} Intensity Curves", y=1.005)
+        fig.suptitle(f"{METRIC_LABELS[metric]} intensitātes līknes", y=1.005)
         save_figure(fig, out_dir / f"grid_{metric}_intensity_curves.{image_format}", dpi)
 
 
@@ -941,8 +1103,7 @@ def plot_single_curve_axis(
         key=lambda value: intensity_sort_key(degradation, value),
     )
     x = list(range(len(intensities)))
-    methods = ["ocr", "cnn_clean", "cnn_augmented"]
-    for method_key in methods:
+    for method_key in METHOD_KEYS:
         values = [
             find_condition_metric(rows, method_key, degradation, intensity, metric) * 100
             for intensity in intensities
@@ -953,20 +1114,23 @@ def plot_single_curve_axis(
             values,
             yerr=[lower_errors, upper_errors],
             marker=METHOD_MARKERS[method_key],
-            linewidth=2.0,
-            markersize=4.5,
+            linewidth=2.4,
+            markersize=6.6,
             color=METHOD_COLORS[method_key],
+            markeredgecolor="white",
+            markeredgewidth=0.9,
             label=method_label(rows, method_key),
             capsize=2.5 if not compact else 1.5,
             elinewidth=0.8,
         )
-    ax.set_xticks(x, intensities, rotation=30 if compact else 0)
-    ax.set_xlabel(X_AXIS_LABELS.get(degradation, "Intensity"))
+    ax.set_xticks(x, intensities, rotation=0, ha="center")
+    ax.set_xlabel(X_AXIS_LABELS.get(degradation, "Intensitāte"))
     ax.set_ylabel(f"{METRIC_LABELS[metric]} (%)")
     if metric in {"exact_match_accuracy", "character_accuracy"}:
         ax.set_ylim(0, 105)
     else:
         ax.set_ylim(bottom=0)
+    format_percent_axis(ax, "y")
     if not compact:
         ax.set_title(METRIC_LABELS[metric])
         ax.legend(loc="best")
@@ -990,7 +1154,7 @@ def write_thesis_summary(
             [row for row in means if row["method_key"] == method_key],
             key=lambda row: row["exact_match_accuracy"],
         )
-        for method_key in ["ocr", "cnn_clean", "cnn_augmented"]
+        for method_key in METHOD_KEYS
         if any(row["method_key"] == method_key for row in means)
     }
     largest_drops = {
@@ -998,7 +1162,7 @@ def write_thesis_summary(
             [row for row in drops if row["method_key"] == method_key],
             key=lambda row: row["exact_drop_pp"],
         )
-        for method_key in ["ocr", "cnn_clean", "cnn_augmented"]
+        for method_key in METHOD_KEYS
         if any(row["method_key"] == method_key for row in drops)
     }
     largest_clean_drops = {
@@ -1006,7 +1170,7 @@ def write_thesis_summary(
             [row for row in drops if row["method_key"] == method_key],
             key=lambda row: row["clean_to_worst_exact_drop_pp"],
         )
-        for method_key in ["ocr", "cnn_clean", "cnn_augmented"]
+        for method_key in METHOD_KEYS
         if any(row["method_key"] == method_key for row in drops)
     }
     aug_vs_clean = pairwise_mean_deltas(means, "cnn_augmented", "cnn_clean", "exact_match_accuracy")
@@ -1014,73 +1178,74 @@ def write_thesis_summary(
     best_auc = best_auc_rows(auc_rows, "exact_match_accuracy")
 
     lines = [
-        "# Thesis Figures Summary",
+        "# Rezultātu grafiku kopsavilkums",
         "",
-        "## How To Use These Results",
+        "## Kā izmantot šos rezultātus",
         "",
-        "Use exact-match accuracy as the main CAPTCHA-solving metric because one wrong character makes the full CAPTCHA wrong. Use character accuracy and CER as supporting metrics because they show partial recognition damage and make failure curves smoother.",
+        "Pilnas atbildes precizitāte ir galvenais CAPTCHA atrisināšanas rādītājs, jo viena nepareiza rakstzīme padara visu CAPTCHA atbildi nepareizu. Rakstzīmju precizitāte un rakstzīmju kļūdu līmenis tiek izmantoti kā papildu rādītāji, jo tie parāda daļēju atpazīšanas kvalitātes zudumu un ļauj precīzāk raksturot kļūdu līknes.",
         "",
-        f"The strongest thesis figures are the intensity curves: they show how each recognizer degrades as only one information-loss factor changes. Error bars show {ci_level:.0%} bootstrap confidence intervals computed over CAPTCHA images with {bootstrap_samples} resamples. Robustness AUC compresses each intensity curve into one score, where 100% means the recognizer stayed perfect across the tested range.",
+        f"Nozīmīgākie darba grafiki ir intensitātes līknes, jo tās parāda, kā katra atpazīšanas pieeja reaģē uz viena izolēta informācijas degradācijas faktora pieaugumu. Kļūdu intervāli attēlo {ci_level:.0%} ticamības intervālus, kas aprēķināti ar butstrapa metodi attēlu līmenī, izmantojot {bootstrap_samples} atkārtotas izlases. Robustuma AUC apkopo katru intensitātes līkni vienā rādītājā, kur 100% nozīmē nemainīgi perfektu atpazīšanu visā pārbaudītajā intensitāšu diapazonā.",
         "",
-        "## Recommended Figures",
+        "## Ieteicamie attēli",
         "",
-        f"- `overall_accuracy_comparison.{image_format}`: one-slide overview of OCR vs both CNN variants.",
-        f"- `clean_baseline_accuracy.{image_format}`: proves the methods can solve the controlled clean task before degradation.",
-        f"- `grid_exact_match_accuracy_intensity_curves.{image_format}`: main robustness figure for full CAPTCHA correctness, with bootstrap confidence intervals.",
-        f"- `grid_character_accuracy_intensity_curves.{image_format}`: supporting figure for partial character survival.",
-        f"- `robustness_auc_exact_match_accuracy.{image_format}`: compact robustness score by method and degradation.",
-        f"- `exact_accuracy_drop_by_degradation.{image_format}`: compact view of within-family degradation impact.",
-        f"- `clean_to_worst_exact_accuracy_drop_by_degradation.{image_format}`: compact view of damage relative to the normal clean CAPTCHA baseline.",
-        f"- `failure_modes_overall.{image_format}` and `top_confusions.md`: evidence for what kind of recognition errors dominate.",
+        f"- `overall_accuracy_comparison.{image_format}`: kopējs OCR un abu CNN variantu salīdzinājums.",
+        f"- `clean_baseline_accuracy.{image_format}`: parāda, ka metodes spēj atrisināt kontrolēto tīro CAPTCHA uzdevumu pirms degradācijas piemērošanas.",
+        f"- `grid_exact_match_accuracy_intensity_curves.{image_format}`: galvenais robustuma grafiks pilnas CAPTCHA atbildes precizitātei ar ticamības intervāliem.",
+        f"- `grid_character_accuracy_intensity_curves.{image_format}`: papildu grafiks, kas parāda rakstzīmju līmeņa atpazīšanas saglabāšanos.",
+        f"- `degradation_charts/`: atsevišķi, lielāki pilnas CAPTCHA atbildes precizitātes grafiki katram degradācijas tipam; tos ir vieglāk ievietot darba rezultātu sadaļā.",
+        f"- `robustness_auc_exact_match_accuracy.{image_format}`: kompakts robustuma rādītājs katrai metodei un degradācijas grupai.",
+        f"- `exact_accuracy_drop_by_degradation.{image_format}`: degradācijas ietekmes kopsavilkums katras degradācijas grupas ietvaros.",
+        f"- `clean_to_worst_exact_accuracy_drop_by_degradation.{image_format}`: precizitātes kritums no tīra CAPTCHA attēla līdz sliktākajai intensitātei.",
+        f"- `failure_modes_overall.{image_format}` un `top_confusions.md`: parāda dominējošos atpazīšanas kļūdu tipus.",
         "",
-        "## Overall Results",
+        "## Kopējie rezultāti",
         "",
         table_for_rows(overall, ["method", "n", "exact_match_accuracy", "character_accuracy", "cer", "mean_edit_distance"]),
         "",
-        "## Clean Baseline",
+        "## Tīro attēlu bāzlīnija",
         "",
         table_for_rows(clean, ["method", "exact_match_accuracy", "character_accuracy", "cer"]),
         "",
-        "## Weakest Mean Degradation Per Method",
+        "## Vājākā vidējā degradācija katrai metodei",
         "",
         table_for_rows(list(worst_means.values()), ["method", "degradation", "exact_match_accuracy", "character_accuracy", "cer"]),
         "",
-        "## Largest Family-Baseline-To-Worst Drops",
+        "## Lielākais kritums no degradācijas grupas bāzlīmeņa",
         "",
         table_for_rows(list(largest_drops.values()), ["method", "degradation", "baseline_intensity", "worst_intensity", "exact_drop_pp", "character_drop_pp"]),
         "",
-        "## Largest Clean-Baseline-To-Worst Drops",
+        "## Lielākais kritums no tīra attēla",
         "",
         table_for_rows(list(largest_clean_drops.values()), ["method", "degradation", "worst_intensity", "clean_to_worst_exact_drop_pp", "clean_to_worst_character_drop_pp"]),
         "",
-        "## Best Exact-Match Robustness AUC By Degradation",
+        "## Labākais pilnas atbildes robustuma AUC katrai degradācijai",
         "",
         table_for_rows(best_auc, ["degradation", "method", "robustness_auc_percent", "baseline_value", "worst_value", "worst_intensity"]),
         "",
-        "## Augmented CNN Mean Exact-Accuracy Advantage",
+        "## Augmentētā CNN vidējā pilnas atbildes precizitātes priekšrocība",
         "",
-        "Positive values mean the augmented CNN is better for that degradation family.",
+        "Pozitīvas vērtības nozīmē, ka augmentētais CNN konkrētajā degradācijas grupā ir precīzāks.",
         "",
-        "### Against Clean-Trained CNN",
+        "### Salīdzinājumā ar tikai tīriem attēliem apmācītu CNN",
         "",
         table_for_delta_rows(aug_vs_clean[:10]),
         "",
-        "### Against OCR",
+        "### Salīdzinājumā ar OCR",
         "",
         table_for_delta_rows(aug_vs_ocr[:10]),
         "",
-        "## Top Confusion Rows",
+        "## Biežākās kļūdu rindas",
         "",
         table_for_rows(top_confusions[:15], ["method", "degradation", "intensity", "target_char", "predicted_char", "operation", "count"]),
         "",
-        "## Writing Notes",
+        "## Piezīmes rezultātu aprakstam",
         "",
-        "- Report clean baseline first, then discuss robustness under isolated degradation families.",
-        "- For each family, describe the curve shape: gradual decline, sudden collapse, or non-monotonic behavior.",
-        "- Use robustness AUC when you need one compact number for a method under one degradation family.",
-        "- Treat exact-match accuracy as the strict endpoint and character accuracy/CER as diagnostic evidence.",
-        "- Use deletion-heavy failures as evidence of lost character information; insertion-heavy failures as evidence that clutter/background features are being interpreted as characters.",
-        "- Keep augmented CNN separate from clean-trained CNN: it answers a different question, namely whether training exposure to synthetic degradation improves robustness.",
+        "- Vispirms apraksti tīro attēlu bāzlīniju, pēc tam analizē robustumu izolētās degradācijas grupās.",
+        "- Katrai degradācijas grupai raksturo līknes formu: pakāpenisks kritums, straujš sabrukums vai nemonotona uzvedība.",
+        "- Robustuma AUC izmanto gadījumos, kad vienai metodei vienā degradācijas grupā nepieciešams viens apkopojošs skaitlis.",
+        "- Pilnas atbildes precizitāti interpretē kā stingro gala rādītāju, bet rakstzīmju precizitāti un rakstzīmju kļūdu līmeni izmanto kā diagnostiskus rādītājus.",
+        "- Dzēšanas kļūdu pārsvars norāda uz rakstzīmju informācijas zudumu, savukārt ievietošanas kļūdu pārsvars norāda, ka troksnis vai fona elementi tiek interpretēti kā rakstzīmes.",
+        "- Augmentētais CNN jāanalizē atsevišķi no tikai tīriem attēliem apmācītā CNN, jo tas atbild uz citu jautājumu: vai sintētisku degradāciju iekļaušana apmācībā uzlabo robustumu.",
         "",
     ]
     path.write_text("\n".join(lines))
@@ -1088,9 +1253,9 @@ def write_thesis_summary(
 
 def table_for_rows(rows: list[dict[str, Any]], columns: list[str]) -> str:
     if not rows:
-        return "_No rows._"
+        return "_Nav rindu._"
     output = [
-        "| " + " | ".join(columns) + " |",
+        "| " + " | ".join(SUMMARY_COLUMN_LABELS.get(column, column) for column in columns) + " |",
         "| " + " | ".join(["---"] * len(columns)) + " |",
     ]
     for row in rows:
@@ -1100,10 +1265,10 @@ def table_for_rows(rows: list[dict[str, Any]], columns: list[str]) -> str:
 
 def table_for_delta_rows(rows: list[dict[str, Any]]) -> str:
     if not rows:
-        return "_No rows._"
+        return "_Nav rindu._"
     columns = ["degradation", "left_method", "right_method", "delta_pp"]
     output = [
-        "| " + " | ".join(columns) + " |",
+        "| " + " | ".join(SUMMARY_COLUMN_LABELS.get(column, column) for column in columns) + " |",
         "| " + " | ".join(["---"] * len(columns)) + " |",
     ]
     for row in rows:
@@ -1125,6 +1290,8 @@ def table_for_delta_rows(rows: list[dict[str, Any]]) -> str:
 def format_markdown_value(column: str, value: Any) -> str:
     if column == "degradation":
         return DEGRADATION_LABELS.get(str(value), str(value))
+    if column == "operation":
+        return OPERATION_LABELS.get(str(value), str(value))
     if isinstance(value, float):
         if column.endswith("_accuracy") or column in {"cer", "baseline_value", "worst_value"}:
             return f"{value * 100:.2f}%"
@@ -1211,10 +1378,16 @@ def method_label(rows: list[dict[str, Any]], method_key: str) -> str:
     return method_key
 
 
+def method_tick_label(method_key: str) -> str:
+    return METHOD_TICK_LABELS.get(method_key, method_key)
+
+
 def short_condition_label(degradation: str, intensity: str) -> str:
-    label = DEGRADATION_LABELS.get(degradation, degradation)
-    words = label.split()
-    short = "".join(word[0] for word in words) if len(words) > 1 else label[:4]
+    short = SHORT_DEGRADATION_LABELS.get(degradation)
+    if short is None:
+        label = DEGRADATION_LABELS.get(degradation, degradation)
+        words = label.split()
+        short = "".join(word[0] for word in words) if len(words) > 1 else label[:4]
     return f"{short}:{intensity}"
 
 
@@ -1230,8 +1403,27 @@ def annotate_bars(ax: Any, bars: Any, suffix: str = "") -> None:
             textcoords="offset points",
             ha="center",
             va="bottom",
-            fontsize=8.5,
+            fontsize=11.5,
         )
+
+
+def format_percent_axis(ax: Any, axis: str) -> None:
+    from matplotlib.ticker import FuncFormatter
+
+    formatter = FuncFormatter(lambda value, _: f"{value:.0f}%")
+    if axis == "x":
+        ax.xaxis.set_major_formatter(formatter)
+    elif axis == "y":
+        ax.yaxis.set_major_formatter(formatter)
+    else:
+        raise ValueError(f"Unsupported axis: {axis}")
+
+
+def format_colorbar_percent(colorbar: Any) -> None:
+    from matplotlib.ticker import FuncFormatter
+
+    colorbar.ax.yaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:.0f}%"))
+    colorbar.ax.tick_params(labelsize=11.5)
 
 
 def asymmetric_error_bars(
@@ -1242,15 +1434,20 @@ def asymmetric_error_bars(
     lower_errors: list[float] = []
     upper_errors: list[float] = []
     for row in rows:
-        ci_row = ci_lookup.get((row["method_key"], row["degradation"], row["intensity"]))
-        value = float(row[metric])
-        if ci_row is None:
-            lower_errors.append(0.0)
-            upper_errors.append(0.0)
-            continue
-        lower_errors.append(max(0.0, value - float(ci_row[f"{metric}_ci_low"])) * 100.0)
-        upper_errors.append(max(0.0, float(ci_row[f"{metric}_ci_high"]) - value) * 100.0)
+        lower, upper = single_error_bar(row, ci_lookup, metric)
+        lower_errors.append(lower)
+        upper_errors.append(upper)
     return [lower_errors, upper_errors]
+
+
+def single_error_bar(row: dict[str, Any], ci_lookup: dict[tuple[str, str, str], dict[str, Any]], metric: str) -> tuple[float, float]:
+    ci_row = ci_lookup.get((row["method_key"], row["degradation"], row["intensity"]))
+    if ci_row is None:
+        return 0.0, 0.0
+    value = float(row[metric])
+    lower = max(0.0, value - float(ci_row[f"{metric}_ci_low"])) * 100.0
+    upper = max(0.0, float(ci_row[f"{metric}_ci_high"]) - value) * 100.0
+    return lower, upper
 
 
 def condition_error_bars(
@@ -1282,6 +1479,13 @@ def save_figure(fig: Any, path: Path, dpi: int) -> None:
     plt.close(fig)
 
 
+def clear_directory_files(path: Path) -> None:
+    path.mkdir(parents=True, exist_ok=True)
+    for item in path.iterdir():
+        if item.is_file():
+            item.unlink()
+
+
 def long_row_sort_key(row: dict[str, Any]) -> tuple[Any, ...]:
     return (
         method_sort_key(row["method_key"]),
@@ -1291,11 +1495,10 @@ def long_row_sort_key(row: dict[str, Any]) -> tuple[Any, ...]:
 
 
 def method_sort_key(method_key: str) -> int:
-    order = ["ocr", "cnn_clean", "cnn_augmented"]
     try:
-        return order.index(method_key)
+        return METHOD_KEYS.index(method_key)
     except ValueError:
-        return len(order)
+        return len(METHOD_KEYS)
 
 
 def degradation_sort_key(degradation: str) -> int:

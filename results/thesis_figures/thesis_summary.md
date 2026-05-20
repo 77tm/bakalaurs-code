@@ -1,136 +1,137 @@
-# Thesis Figures Summary
+# Rezultātu grafiku kopsavilkums
 
-## How To Use These Results
+## Kā izmantot šos rezultātus
 
-Use exact-match accuracy as the main CAPTCHA-solving metric because one wrong character makes the full CAPTCHA wrong. Use character accuracy and CER as supporting metrics because they show partial recognition damage and make failure curves smoother.
+Pilnas atbildes precizitāte ir galvenais CAPTCHA atrisināšanas rādītājs, jo viena nepareiza rakstzīme padara visu CAPTCHA atbildi nepareizu. Rakstzīmju precizitāte un rakstzīmju kļūdu līmenis tiek izmantoti kā papildu rādītāji, jo tie parāda daļēju atpazīšanas kvalitātes zudumu un ļauj precīzāk raksturot kļūdu līknes.
 
-The strongest thesis figures are the intensity curves: they show how each recognizer degrades as only one information-loss factor changes. Error bars show 95% bootstrap confidence intervals computed over CAPTCHA images with 500 resamples. Robustness AUC compresses each intensity curve into one score, where 100% means the recognizer stayed perfect across the tested range.
+Nozīmīgākie darba grafiki ir intensitātes līknes, jo tās parāda, kā katra atpazīšanas pieeja reaģē uz viena izolēta informācijas degradācijas faktora pieaugumu. Kļūdu intervāli attēlo 95% ticamības intervālus, kas aprēķināti ar butstrapa metodi attēlu līmenī, izmantojot 500 atkārtotas izlases. Robustuma AUC apkopo katru intensitātes līkni vienā rādītājā, kur 100% nozīmē nemainīgi perfektu atpazīšanu visā pārbaudītajā intensitāšu diapazonā.
 
-## Recommended Figures
+## Ieteicamie attēli
 
-- `overall_accuracy_comparison.png`: one-slide overview of OCR vs both CNN variants.
-- `clean_baseline_accuracy.png`: proves the methods can solve the controlled clean task before degradation.
-- `grid_exact_match_accuracy_intensity_curves.png`: main robustness figure for full CAPTCHA correctness, with bootstrap confidence intervals.
-- `grid_character_accuracy_intensity_curves.png`: supporting figure for partial character survival.
-- `robustness_auc_exact_match_accuracy.png`: compact robustness score by method and degradation.
-- `exact_accuracy_drop_by_degradation.png`: compact view of within-family degradation impact.
-- `clean_to_worst_exact_accuracy_drop_by_degradation.png`: compact view of damage relative to the normal clean CAPTCHA baseline.
-- `failure_modes_overall.png` and `top_confusions.md`: evidence for what kind of recognition errors dominate.
+- `overall_accuracy_comparison.png`: kopējs OCR un abu CNN variantu salīdzinājums.
+- `clean_baseline_accuracy.png`: parāda, ka metodes spēj atrisināt kontrolēto tīro CAPTCHA uzdevumu pirms degradācijas piemērošanas.
+- `grid_exact_match_accuracy_intensity_curves.png`: galvenais robustuma grafiks pilnas CAPTCHA atbildes precizitātei ar ticamības intervāliem.
+- `grid_character_accuracy_intensity_curves.png`: papildu grafiks, kas parāda rakstzīmju līmeņa atpazīšanas saglabāšanos.
+- `degradation_charts/`: atsevišķi, lielāki pilnas CAPTCHA atbildes precizitātes grafiki katram degradācijas tipam; tos ir vieglāk ievietot darba rezultātu sadaļā.
+- `robustness_auc_exact_match_accuracy.png`: kompakts robustuma rādītājs katrai metodei un degradācijas grupai.
+- `exact_accuracy_drop_by_degradation.png`: degradācijas ietekmes kopsavilkums katras degradācijas grupas ietvaros.
+- `clean_to_worst_exact_accuracy_drop_by_degradation.png`: precizitātes kritums no tīra CAPTCHA attēla līdz sliktākajai intensitātei.
+- `failure_modes_overall.png` un `top_confusions.md`: parāda dominējošos atpazīšanas kļūdu tipus.
 
-## Overall Results
+## Kopējie rezultāti
 
-| method | n | exact_match_accuracy | character_accuracy | cer | mean_edit_distance |
+| metode | attēlu skaits | pilnas atbildes precizitāte | rakstzīmju precizitāte | rakstzīmju kļūdu līmenis | vidējais rediģēšanas attālums |
 | --- | --- | --- | --- | --- | --- |
-| OCR Tesseract LSTM | 62000 | 41.65% | 70.98% | 32.41% | 2.2690 |
-| CNN clean-trained | 62000 | 18.04% | 36.42% | 63.65% | 4.4555 |
-| CNN augmented-trained | 62000 | 72.76% | 84.89% | 15.15% | 1.0603 |
+| OCR (Tesseract LSTM) | 62000 | 47.86% | 72.22% | 31.00% | 2.1700 |
+| CNN 1 (tīri dati) | 62000 | 18.56% | 35.09% | 64.98% | 4.5485 |
+| CNN 2 (augmentēti dati) | 62000 | 75.79% | 87.10% | 12.95% | 0.9063 |
 
-## Clean Baseline
+## Tīro attēlu bāzlīnija
 
-| method | exact_match_accuracy | character_accuracy | cer |
+| metode | pilnas atbildes precizitāte | rakstzīmju precizitāte | rakstzīmju kļūdu līmenis |
 | --- | --- | --- | --- |
-| OCR Tesseract LSTM | 77.90% | 97.19% | 3.64% |
-| CNN clean-trained | 97.20% | 99.59% | 0.41% |
-| CNN augmented-trained | 98.00% | 99.70% | 0.30% |
+| OCR (Tesseract LSTM) | 87.60% | 98.57% | 2.11% |
+| CNN 1 (tīri dati) | 97.70% | 99.66% | 0.36% |
+| CNN 2 (augmentēti dati) | 98.80% | 99.83% | 0.19% |
 
-## Weakest Mean Degradation Per Method
+## Vājākā vidējā degradācija katrai metodei
 
-| method | degradation | exact_match_accuracy | character_accuracy | cer |
+| metode | degradācija | pilnas atbildes precizitāte | rakstzīmju precizitāte | rakstzīmju kļūdu līmenis |
 | --- | --- | --- | --- | --- |
-| OCR Tesseract LSTM | Black occlusion | 2.18% | 47.41% | 75.71% |
-| CNN clean-trained | Resize | 0.00% | 5.42% | 94.58% |
-| CNN augmented-trained | Dilation | 33.13% | 55.73% | 44.30% |
+| OCR (Tesseract LSTM) | Melna aizsegšana | 2.56% | 48.11% | 74.64% |
+| CNN 1 (tīri dati) | Izšķirtspējas samazināšana | 0.00% | 4.81% | 95.20% |
+| CNN 2 (augmentēti dati) | Dilatācija | 39.90% | 66.18% | 33.87% |
 
-## Largest Family-Baseline-To-Worst Drops
+## Lielākais kritums no degradācijas grupas bāzlīmeņa
 
-| method | degradation | baseline_intensity | worst_intensity | exact_drop_pp | character_drop_pp |
+| metode | degradācija | bāzes intensitāte | sliktākā intensitāte | pilnas atbildes kritums, proc. punkti | rakstzīmju precizitātes kritums, proc. punkti |
 | --- | --- | --- | --- | --- | --- |
-| OCR Tesseract LSTM | Background noise | 0 | 10 | 77.90 | 96.93 |
-| CNN clean-trained | Blur | 0 | 3 | 97.20 | 96.50 |
-| CNN augmented-trained | Blur | 0 | 3 | 98.00 | 97.41 |
+| OCR (Tesseract LSTM) | Fona troksnis | 0 | 10 | 87.60 | 98.57 |
+| CNN 1 (tīri dati) | Aizmiglojums | 0 | 3 | 97.70 | 96.84 |
+| CNN 2 (augmentēti dati) | Aizmiglojums | 0 | 3 | 98.80 | 93.41 |
 
-## Largest Clean-Baseline-To-Worst Drops
+## Lielākais kritums no tīra attēla
 
-| method | degradation | worst_intensity | clean_to_worst_exact_drop_pp | clean_to_worst_character_drop_pp |
+| metode | degradācija | sliktākā intensitāte | kritums pret tīru attēlu, proc. punkti | rakstzīmju kritums pret tīru attēlu, proc. punkti |
 | --- | --- | --- | --- | --- |
-| OCR Tesseract LSTM | Threshold error | 40 | 77.90 | 96.90 |
-| CNN clean-trained | Blur | 3 | 97.20 | 96.50 |
-| CNN augmented-trained | Blur | 3 | 98.00 | 97.41 |
+| OCR (Tesseract LSTM) | Sliekšņošanas kļūda | 40 | 87.60 | 98.23 |
+| CNN 1 (tīri dati) | Aizmiglojums | 3 | 97.70 | 96.84 |
+| CNN 2 (augmentēti dati) | Aizmiglojums | 3 | 98.80 | 93.41 |
 
-## Best Exact-Match Robustness AUC By Degradation
+## Labākais pilnas atbildes robustuma AUC katrai degradācijai
 
-| degradation | method | robustness_auc_percent | baseline_value | worst_value | worst_intensity |
+| degradācija | metode | robustuma AUC (%) | bāzes vērtība | sliktākā vērtība | sliktākā intensitāte |
 | --- | --- | --- | --- | --- | --- |
-| Blur | OCR Tesseract LSTM | 69.43% | 77.90% | 36.90% | 3 |
-| Resize | CNN augmented-trained | 85.10% | 98.00% | 0.00% | 25 |
-| Pixel loss | CNN augmented-trained | 93.74% | 98.00% | 75.10% | 40 |
-| Threshold error | CNN augmented-trained | 52.56% | 92.20% | 0.00% | 30 |
-| Background noise | CNN augmented-trained | 62.54% | 98.00% | 0.00% | 20 |
-| Full-image noise | CNN augmented-trained | 95.73% | 98.00% | 86.10% | 20 |
-| White occlusion | CNN augmented-trained | 96.23% | 98.00% | 94.50% | 30 |
-| Black occlusion | CNN augmented-trained | 41.43% | 98.00% | 0.10% | 30 |
-| Erosion | CNN augmented-trained | 84.67% | 98.00% | 65.90% | 2 |
-| Dilation | OCR Tesseract LSTM | 60.80% | 77.90% | 27.10% | 3 |
+| Aizmiglojums | OCR (Tesseract LSTM) | 79.85% | 87.60% | 45.30% | 3 |
+| Izšķirtspējas samazināšana | CNN 2 (augmentēti dati) | 90.50% | 98.80% | 0.20% | 25 |
+| Pikseļu zudums | CNN 2 (augmentēti dati) | 96.81% | 98.80% | 88.70% | 40 |
+| Sliekšņošanas kļūda | CNN 2 (augmentēti dati) | 56.73% | 97.70% | 0.00% | 30 |
+| Fona troksnis | CNN 2 (augmentēti dati) | 60.87% | 98.80% | 0.00% | 20 |
+| Pilna attēla troksnis | CNN 2 (augmentēti dati) | 96.17% | 98.80% | 85.20% | 20 |
+| Balta aizsegšana | CNN 2 (augmentēti dati) | 97.92% | 98.80% | 97.00% | 30 |
+| Melna aizsegšana | CNN 2 (augmentēti dati) | 41.79% | 98.80% | 0.00% | 30 |
+| Erozija | CNN 2 (augmentēti dati) | 93.70% | 98.80% | 85.20% | 2 |
+| Dilatācija | OCR (Tesseract LSTM) | 70.80% | 87.60% | 33.40% | 3 |
 
-## Augmented CNN Mean Exact-Accuracy Advantage
+## Augmentētā CNN vidējā pilnas atbildes precizitātes priekšrocība
 
-Positive values mean the augmented CNN is better for that degradation family.
+Pozitīvas vērtības nozīmē, ka augmentētais CNN konkrētajā degradācijas grupā ir precīzāks.
 
-### Against Clean-Trained CNN
+### Salīdzinājumā ar tikai tīriem attēliem apmācītu CNN
 
-| degradation | left_method | right_method | delta_pp |
+| degradācija | salīdzināmā metode | bāzes metode | starpība, proc. punkti |
 | --- | --- | --- | --- |
-| Full-image noise | CNN augmented-trained | CNN clean-trained | +95.47 |
-| Erosion | CNN augmented-trained | CNN clean-trained | +84.43 |
-| Pixel loss | CNN augmented-trained | CNN clean-trained | +82.38 |
-| White occlusion | CNN augmented-trained | CNN clean-trained | +82.02 |
-| Background noise | CNN augmented-trained | CNN clean-trained | +66.17 |
-| Resize | CNN augmented-trained | CNN clean-trained | +64.27 |
-| Blur | CNN augmented-trained | CNN clean-trained | +57.00 |
-| Threshold error | CNN augmented-trained | CNN clean-trained | +40.89 |
-| Black occlusion | CNN augmented-trained | CNN clean-trained | +39.54 |
-| Dilation | CNN augmented-trained | CNN clean-trained | +33.13 |
+| Pilna attēla troksnis | CNN 2 (augmentēti dati) | CNN 1 (tīri dati) | +95.83 |
+| Erozija | CNN 2 (augmentēti dati) | CNN 1 (tīri dati) | +93.47 |
+| Balta aizsegšana | CNN 2 (augmentēti dati) | CNN 1 (tīri dati) | +83.38 |
+| Pikseļu zudums | CNN 2 (augmentēti dati) | CNN 1 (tīri dati) | +83.23 |
+| Izšķirtspējas samazināšana | CNN 2 (augmentēti dati) | CNN 1 (tīri dati) | +71.70 |
+| Fona troksnis | CNN 2 (augmentēti dati) | CNN 1 (tīri dati) | +65.18 |
+| Aizmiglojums | CNN 2 (augmentēti dati) | CNN 1 (tīri dati) | +63.32 |
+| Sliekšņošanas kļūda | CNN 2 (augmentēti dati) | CNN 1 (tīri dati) | +44.59 |
+| Melna aizsegšana | CNN 2 (augmentēti dati) | CNN 1 (tīri dati) | +40.10 |
+| Dilatācija | CNN 2 (augmentēti dati) | CNN 1 (tīri dati) | +39.63 |
 
-### Against OCR
+### Salīdzinājumā ar OCR
 
-| degradation | left_method | right_method | delta_pp |
+| degradācija | salīdzināmā metode | bāzes metode | starpība, proc. punkti |
 | --- | --- | --- | --- |
-| Full-image noise | CNN augmented-trained | OCR Tesseract LSTM | +71.73 |
-| Erosion | CNN augmented-trained | OCR Tesseract LSTM | +68.27 |
-| Pixel loss | CNN augmented-trained | OCR Tesseract LSTM | +55.08 |
-| White occlusion | CNN augmented-trained | OCR Tesseract LSTM | +54.76 |
-| Background noise | CNN augmented-trained | OCR Tesseract LSTM | +51.32 |
-| Black occlusion | CNN augmented-trained | OCR Tesseract LSTM | +37.66 |
-| Dilation | CNN augmented-trained | OCR Tesseract LSTM | -19.20 |
-| Threshold error | CNN augmented-trained | OCR Tesseract LSTM | +12.49 |
-| Blur | CNN augmented-trained | OCR Tesseract LSTM | -10.68 |
-| Resize | CNN augmented-trained | OCR Tesseract LSTM | -5.93 |
+| Erozija | CNN 2 (augmentēti dati) | OCR (Tesseract LSTM) | +74.23 |
+| Pilna attēla troksnis | CNN 2 (augmentēti dati) | OCR (Tesseract LSTM) | +68.55 |
+| Balta aizsegšana | CNN 2 (augmentēti dati) | OCR (Tesseract LSTM) | +51.16 |
+| Pikseļu zudums | CNN 2 (augmentēti dati) | OCR (Tesseract LSTM) | +50.57 |
+| Fona troksnis | CNN 2 (augmentēti dati) | OCR (Tesseract LSTM) | +47.52 |
+| Melna aizsegšana | CNN 2 (augmentēti dati) | OCR (Tesseract LSTM) | +37.60 |
+| Dilatācija | CNN 2 (augmentēti dati) | OCR (Tesseract LSTM) | -21.87 |
+| Aizmiglojums | CNN 2 (augmentēti dati) | OCR (Tesseract LSTM) | -12.50 |
+| Sliekšņošanas kļūda | CNN 2 (augmentēti dati) | OCR (Tesseract LSTM) | +12.02 |
+| Izšķirtspējas samazināšana | CNN 2 (augmentēti dati) | OCR (Tesseract LSTM) | -8.83 |
 
-## Top Confusion Rows
+## Biežākās kļūdu rindas
 
-| method | degradation | intensity | target_char | predicted_char | operation | count |
+| metode | degradācija | intensitāte | pareizā rakstzīme | prognozētā rakstzīme | kļūdas tips | skaits |
 | --- | --- | --- | --- | --- | --- | --- |
-| OCR Tesseract LSTM | Black occlusion | 20 | <INS> | I | insertion | 569 |
-| OCR Tesseract LSTM | Black occlusion | 10 | <INS> | i | insertion | 516 |
-| OCR Tesseract LSTM | Black occlusion | 15 | <INS> | I | insertion | 447 |
-| OCR Tesseract LSTM | Black occlusion | 10 | <INS> | I | insertion | 434 |
-| OCR Tesseract LSTM | Black occlusion | 30 | <INS> | I | insertion | 393 |
-| OCR Tesseract LSTM | Black occlusion | 5 | <INS> | i | insertion | 333 |
-| OCR Tesseract LSTM | Black occlusion | 15 | <INS> | i | insertion | 314 |
-| OCR Tesseract LSTM | Black occlusion | 30 | <INS> | A | insertion | 281 |
-| OCR Tesseract LSTM | Black occlusion | 20 | <INS> | i | insertion | 239 |
-| OCR Tesseract LSTM | Black occlusion | 10 | <INS> | l | insertion | 197 |
-| OCR Tesseract LSTM | Black occlusion | 20 | <INS> | l | insertion | 187 |
-| OCR Tesseract LSTM | Black occlusion | 15 | <INS> | l | insertion | 160 |
-| OCR Tesseract LSTM | Background noise | 10 | V | <DEL> | deletion | 158 |
-| OCR Tesseract LSTM | Full-image noise | 20 | V | <DEL> | deletion | 157 |
-| OCR Tesseract LSTM | Threshold error | 30 | V | <DEL> | deletion | 157 |
+| OCR (Tesseract LSTM) | Melna aizsegšana | 10 | <INS> | i | Ievietošana | 687 |
+| OCR (Tesseract LSTM) | Melna aizsegšana | 20 | <INS> | I | Ievietošana | 638 |
+| OCR (Tesseract LSTM) | Melna aizsegšana | 10 | <INS> | I | Ievietošana | 459 |
+| OCR (Tesseract LSTM) | Melna aizsegšana | 30 | <INS> | I | Ievietošana | 431 |
+| OCR (Tesseract LSTM) | Melna aizsegšana | 15 | <INS> | I | Ievietošana | 430 |
+| OCR (Tesseract LSTM) | Melna aizsegšana | 15 | <INS> | i | Ievietošana | 401 |
+| OCR (Tesseract LSTM) | Melna aizsegšana | 5 | <INS> | i | Ievietošana | 380 |
+| OCR (Tesseract LSTM) | Melna aizsegšana | 20 | <INS> | i | Ievietošana | 308 |
+| OCR (Tesseract LSTM) | Melna aizsegšana | 30 | <INS> | A | Ievietošana | 259 |
+| OCR (Tesseract LSTM) | Melna aizsegšana | 5 | <INS> | I | Ievietošana | 175 |
+| OCR (Tesseract LSTM) | Fona troksnis | 10 | W | <DEL> | Dzēšana | 161 |
+| OCR (Tesseract LSTM) | Pilna attēla troksnis | 15 | W | <DEL> | Dzēšana | 161 |
+| OCR (Tesseract LSTM) | Fona troksnis | 10 | M | <DEL> | Dzēšana | 160 |
+| OCR (Tesseract LSTM) | Pilna attēla troksnis | 20 | M | <DEL> | Dzēšana | 160 |
+| CNN 1 (tīri dati) | Aizmiglojums | 3 | M | W | Aizvietošana | 160 |
 
-## Writing Notes
+## Piezīmes rezultātu aprakstam
 
-- Report clean baseline first, then discuss robustness under isolated degradation families.
-- For each family, describe the curve shape: gradual decline, sudden collapse, or non-monotonic behavior.
-- Use robustness AUC when you need one compact number for a method under one degradation family.
-- Treat exact-match accuracy as the strict endpoint and character accuracy/CER as diagnostic evidence.
-- Use deletion-heavy failures as evidence of lost character information; insertion-heavy failures as evidence that clutter/background features are being interpreted as characters.
-- Keep augmented CNN separate from clean-trained CNN: it answers a different question, namely whether training exposure to synthetic degradation improves robustness.
+- Vispirms apraksti tīro attēlu bāzlīniju, pēc tam analizē robustumu izolētās degradācijas grupās.
+- Katrai degradācijas grupai raksturo līknes formu: pakāpenisks kritums, straujš sabrukums vai nemonotona uzvedība.
+- Robustuma AUC izmanto gadījumos, kad vienai metodei vienā degradācijas grupā nepieciešams viens apkopojošs skaitlis.
+- Pilnas atbildes precizitāti interpretē kā stingro gala rādītāju, bet rakstzīmju precizitāti un rakstzīmju kļūdu līmeni izmanto kā diagnostiskus rādītājus.
+- Dzēšanas kļūdu pārsvars norāda uz rakstzīmju informācijas zudumu, savukārt ievietošanas kļūdu pārsvars norāda, ka troksnis vai fona elementi tiek interpretēti kā rakstzīmes.
+- Augmentētais CNN jāanalizē atsevišķi no tikai tīriem attēliem apmācītā CNN, jo tas atbild uz citu jautājumu: vai sintētisku degradāciju iekļaušana apmācībā uzlabo robustumu.

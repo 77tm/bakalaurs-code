@@ -14,7 +14,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from cnn.common import IMAGE_SIZE, decode_indices
+from cnn.common import CHARSET, IMAGE_SIZE, decode_indices
 from cnn.dataset import load_image_tensor
 from cnn.model import CaptchaCNN
 from evaluation.dataset import CaptchaSample, discover_dataset
@@ -109,7 +109,7 @@ def main() -> None:
         "dataset": str(dataset_dir),
         "samples": str(len(all_rows)),
         "device": str(device),
-        "architecture": "full-image CNN with seven 52-class output heads",
+        "architecture": f"full-image CNN with seven {len(CHARSET)}-class output heads",
     }
     write_all_reports(out_dir, all_rows, run_info)
     print(f"Wrote CNN reports to {out_dir}")

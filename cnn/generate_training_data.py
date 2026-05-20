@@ -6,7 +6,7 @@ import argparse
 import csv
 import json
 import random
-import string
+import shutil
 import sys
 from pathlib import Path
 
@@ -21,7 +21,7 @@ from captcha_generation.generate_captchas import (
     load_font,
     render_clean_captcha,
 )
-from cnn.common import LABEL_LENGTH, read_strings, validate_label, write_strings
+from cnn.common import CHARSET, LABEL_LENGTH, read_strings, validate_label, write_strings
 
 
 def parse_args() -> argparse.Namespace:
@@ -72,6 +72,9 @@ def main() -> None:
     )
 
     font = load_font(args.font_path, args.font_size)
+    if args.force:
+        clear_rendered_images(out_dir / "train")
+        clear_rendered_images(out_dir / "val")
     render_split(out_dir / "train", train_labels, args.width, args.height, font)
     render_split(out_dir / "val", val_labels, args.width, args.height, font)
     write_character_distribution(out_dir / "character_distribution.csv", train_labels, val_labels)
@@ -88,6 +91,12 @@ def main() -> None:
     }
     (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print(f"Wrote CNN clean training data to {out_dir}")
+
+
+def clear_rendered_images(split_dir: Path) -> None:
+    clean_dir = split_dir / "clean"
+    if clean_dir.exists():
+        shutil.rmtree(clean_dir)
 
 
 def load_forbidden_labels(path: Path) -> set[str]:
@@ -130,7 +139,7 @@ def generate_unique_labels(
     used_labels = set(forbidden_labels)
     used_filename_keys = set(forbidden_filename_keys)
     while len(labels) < count:
-        label = "".join(rng.choice(string.ascii_letters) for _ in range(LABEL_LENGTH))
+        label = "".join(rng.choice(CHARSET) for _ in range(LABEL_LENGTH))
         filename_key = label.casefold()
         if label in used_labels or filename_key in used_filename_keys:
             continue
@@ -177,7 +186,7 @@ def write_character_distribution(path: Path, train_labels: list[str], val_labels
         writer.writerow(["split", "character", "count", "rate"])
         for split, labels in [("train", train_labels), ("val", val_labels)]:
             total = max(1, sum(len(label) for label in labels))
-            for character in string.ascii_letters:
+            for character in CHARSET:
                 count = sum(label.count(character) for label in labels)
                 writer.writerow([split, character, count, f"{count / total:.6f}"])
 

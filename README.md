@@ -44,6 +44,7 @@ results/
   ocr/                        OCR predictions, reports, CSV metrics.
   cnn/                        CNN checkpoints and evaluation reports.
   thesis_figures/             Final comparison graphs and thesis tables.
+    degradation_charts/       Large per-degradation charts for thesis use.
 
 requirements.txt              Python dependencies.
 bak.pdf                       Thesis draft/context file.
@@ -87,8 +88,9 @@ dataset/clean/*.png
 dataset/degraded/<degradation>/<intensity>/*.png
 ```
 
-Each CAPTCHA is exactly 7 ASCII letters, uppercase/lowercase, no digits. Image
-filenames are the CAPTCHA labels, for example `AUaZtxm.png`.
+Each CAPTCHA is exactly 7 ASCII letters, uppercase/lowercase, no digits. The
+lowercase `l` is excluded because it is visually ambiguous with uppercase `I`
+in Arial. Image filenames are the CAPTCHA labels, for example `AUaZtxm.png`.
 
 Main options:
 
@@ -204,7 +206,7 @@ Main options:
 Train the CNN on clean CAPTCHA images only:
 
 ```bash
-python3 cnn/train_cnn.py --data data/cnn_clean --out results/cnn/full_image_clean --epochs 25 --batch-size 128 --progress-every 25
+python3 cnn/train_cnn.py --data data/cnn_clean --out results/cnn/full_image_clean --epochs 25 --batch-size 64 --progress-every 25
 ```
 
 Main outputs:
@@ -311,6 +313,7 @@ results/thesis_figures/condition_confidence_intervals.csv
 results/thesis_figures/robustness_auc.csv
 results/thesis_figures/grid_exact_match_accuracy_intensity_curves.png
 results/thesis_figures/grid_character_accuracy_intensity_curves.png
+results/thesis_figures/degradation_charts/*_exact_match_accuracy.png
 results/thesis_figures/robustness_auc_exact_match_accuracy.png
 results/thesis_figures/overall_accuracy_comparison.png
 ```
@@ -329,10 +332,10 @@ Main options:
 --ci-level FLOAT           Confidence interval level. Default: 0.95
 ```
 
-For final exports, use more bootstrap samples:
+For final exports, use more bootstrap samples and a higher DPI:
 
 ```bash
-python3 evaluation/make_thesis_figures.py --out results/thesis_figures --bootstrap-samples 1000
+python3 evaluation/make_thesis_figures.py --out results/thesis_figures --dpi 220 --bootstrap-samples 1000
 ```
 
 ## Full Pipeline
@@ -343,7 +346,7 @@ These commands reproduce the main experiment in logical order:
 python3 captcha_generation/generate_captchas.py --out dataset --count 1000 --seed 12345
 python3 ocr/run_ocr.py --dataset dataset --out results/ocr/tesseract_lstm --workers 4 --force
 python3 cnn/generate_training_data.py --out data/cnn_clean --train-count 20000 --val-count 2000 --eval-strings dataset/strings.csv
-python3 cnn/train_cnn.py --data data/cnn_clean --out results/cnn/full_image_clean --epochs 25 --batch-size 128 --progress-every 25
+python3 cnn/train_cnn.py --data data/cnn_clean --out results/cnn/full_image_clean --epochs 25 --batch-size 64 --progress-every 25
 python3 cnn/predict_cnn.py --dataset dataset --checkpoint results/cnn/full_image_clean/best.pt --out results/cnn/full_image_clean_eval --force
 python3 cnn/train_augmented_cnn.py --data data/cnn_clean --epochs 25 --batch-size 64 --progress-every 25
 python3 cnn/predict_cnn.py --dataset dataset --checkpoint results/cnn/full_image_augmented/best.pt --out results/cnn/full_image_augmented_eval --force

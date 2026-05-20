@@ -7,7 +7,7 @@ import string
 from pathlib import Path
 
 
-CHARSET = string.ascii_letters
+CHARSET = string.ascii_letters.replace("l", "")
 CHAR_TO_INDEX = {char: index for index, char in enumerate(CHARSET)}
 INDEX_TO_CHAR = {index: char for char, index in CHAR_TO_INDEX.items()}
 LABEL_LENGTH = 7
@@ -27,7 +27,7 @@ def validate_label(label: str) -> None:
     if len(label) != LABEL_LENGTH:
         raise ValueError(f"Expected {LABEL_LENGTH}-character label, got {label!r}")
     if any(char not in CHAR_TO_INDEX for char in label):
-        raise ValueError(f"Label must contain ASCII letters only, got {label!r}")
+        raise ValueError(f"Label must contain allowed ASCII letters only, got {label!r}")
 
 
 def read_strings(path: Path) -> list[tuple[str, str]]:

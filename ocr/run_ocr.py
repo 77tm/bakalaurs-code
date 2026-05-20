@@ -35,7 +35,7 @@ DEFAULT_TESSERACT_CONFIG = [
     "--psm",
     "7",
     "-c",
-    "tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
+    "tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz",
     "-c",
     "load_system_dawg=0",
     "-c",

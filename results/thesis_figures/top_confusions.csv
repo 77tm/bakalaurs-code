@@ -1,61 +1,61 @@
 method_key,method,degradation,intensity,target_char,predicted_char,operation,count
-ocr,OCR Tesseract LSTM,occlusion_black,20,<INS>,I,insertion,569
-ocr,OCR Tesseract LSTM,occlusion_black,10,<INS>,i,insertion,516
-ocr,OCR Tesseract LSTM,occlusion_black,15,<INS>,I,insertion,447
-ocr,OCR Tesseract LSTM,occlusion_black,10,<INS>,I,insertion,434
-ocr,OCR Tesseract LSTM,occlusion_black,30,<INS>,I,insertion,393
-ocr,OCR Tesseract LSTM,occlusion_black,5,<INS>,i,insertion,333
-ocr,OCR Tesseract LSTM,occlusion_black,15,<INS>,i,insertion,314
-ocr,OCR Tesseract LSTM,occlusion_black,30,<INS>,A,insertion,281
-ocr,OCR Tesseract LSTM,occlusion_black,20,<INS>,i,insertion,239
-ocr,OCR Tesseract LSTM,occlusion_black,10,<INS>,l,insertion,197
-ocr,OCR Tesseract LSTM,occlusion_black,20,<INS>,l,insertion,187
-ocr,OCR Tesseract LSTM,occlusion_black,15,<INS>,l,insertion,160
-ocr,OCR Tesseract LSTM,noise_background,10,V,<DEL>,deletion,158
-ocr,OCR Tesseract LSTM,noise_full,20,V,<DEL>,deletion,157
-ocr,OCR Tesseract LSTM,threshold_error,30,V,<DEL>,deletion,157
-ocr,OCR Tesseract LSTM,threshold_error,40,V,<DEL>,deletion,157
-ocr,OCR Tesseract LSTM,occlusion_black,5,<INS>,I,insertion,157
-cnn_clean,CNN clean-trained,resize_degradation,75,V,W,substitution,157
-cnn_clean,CNN clean-trained,blur,1,V,W,substitution,155
-ocr,OCR Tesseract LSTM,noise_background,15,V,<DEL>,deletion,154
-ocr,OCR Tesseract LSTM,noise_full,20,L,<DEL>,deletion,154
-ocr,OCR Tesseract LSTM,threshold_error,40,L,<DEL>,deletion,154
-cnn_clean,CNN clean-trained,resize_degradation,50,V,W,substitution,153
-ocr,OCR Tesseract LSTM,noise_background,10,L,<DEL>,deletion,152
-ocr,OCR Tesseract LSTM,noise_background,10,S,<DEL>,deletion,152
-ocr,OCR Tesseract LSTM,noise_full,15,V,<DEL>,deletion,152
-ocr,OCR Tesseract LSTM,noise_full,20,S,<DEL>,deletion,152
-ocr,OCR Tesseract LSTM,threshold_error,30,L,<DEL>,deletion,152
-ocr,OCR Tesseract LSTM,threshold_error,40,S,<DEL>,deletion,152
-ocr,OCR Tesseract LSTM,occlusion_black,30,<INS>,N,insertion,152
-ocr,OCR Tesseract LSTM,noise_background,10,l,<DEL>,deletion,151
-ocr,OCR Tesseract LSTM,noise_background,15,L,<DEL>,deletion,151
-ocr,OCR Tesseract LSTM,noise_background,15,S,<DEL>,deletion,151
-ocr,OCR Tesseract LSTM,noise_full,15,L,<DEL>,deletion,151
-ocr,OCR Tesseract LSTM,noise_full,20,l,<DEL>,deletion,151
-ocr,OCR Tesseract LSTM,noise_full,20,u,<DEL>,deletion,151
-ocr,OCR Tesseract LSTM,threshold_error,30,S,<DEL>,deletion,151
-ocr,OCR Tesseract LSTM,threshold_error,30,l,<DEL>,deletion,151
-ocr,OCR Tesseract LSTM,threshold_error,40,u,<DEL>,deletion,151
-cnn_clean,CNN clean-trained,blur,1,u,w,substitution,151
-cnn_clean,CNN clean-trained,dilation,2,S,B,substitution,151
-ocr,OCR Tesseract LSTM,noise_background,10,a,<DEL>,deletion,150
-ocr,OCR Tesseract LSTM,noise_full,15,S,<DEL>,deletion,150
-ocr,OCR Tesseract LSTM,noise_full,15,u,<DEL>,deletion,150
-ocr,OCR Tesseract LSTM,threshold_error,30,a,<DEL>,deletion,150
-ocr,OCR Tesseract LSTM,threshold_error,40,a,<DEL>,deletion,150
-ocr,OCR Tesseract LSTM,threshold_error,40,l,<DEL>,deletion,150
-cnn_augmented,CNN augmented-trained,occlusion_black,30,V,M,substitution,150
-ocr,OCR Tesseract LSTM,noise_background,10,u,<DEL>,deletion,149
-ocr,OCR Tesseract LSTM,noise_background,10,v,<DEL>,deletion,149
-ocr,OCR Tesseract LSTM,noise_background,15,l,<DEL>,deletion,149
-ocr,OCR Tesseract LSTM,noise_background,15,u,<DEL>,deletion,149
-ocr,OCR Tesseract LSTM,noise_full,20,a,<DEL>,deletion,149
-ocr,OCR Tesseract LSTM,noise_full,20,v,<DEL>,deletion,149
-ocr,OCR Tesseract LSTM,threshold_error,40,v,<DEL>,deletion,149
-cnn_clean,CNN clean-trained,dilation,1,S,B,substitution,149
-cnn_clean,CNN clean-trained,dilation,3,V,B,substitution,149
-ocr,OCR Tesseract LSTM,noise_background,15,a,<DEL>,deletion,148
-ocr,OCR Tesseract LSTM,noise_background,20,V,<DEL>,deletion,148
-ocr,OCR Tesseract LSTM,noise_full,15,a,<DEL>,deletion,148
+ocr,OCR (Tesseract LSTM),occlusion_black,10,<INS>,i,insertion,687
+ocr,OCR (Tesseract LSTM),occlusion_black,20,<INS>,I,insertion,638
+ocr,OCR (Tesseract LSTM),occlusion_black,10,<INS>,I,insertion,459
+ocr,OCR (Tesseract LSTM),occlusion_black,30,<INS>,I,insertion,431
+ocr,OCR (Tesseract LSTM),occlusion_black,15,<INS>,I,insertion,430
+ocr,OCR (Tesseract LSTM),occlusion_black,15,<INS>,i,insertion,401
+ocr,OCR (Tesseract LSTM),occlusion_black,5,<INS>,i,insertion,380
+ocr,OCR (Tesseract LSTM),occlusion_black,20,<INS>,i,insertion,308
+ocr,OCR (Tesseract LSTM),occlusion_black,30,<INS>,A,insertion,259
+ocr,OCR (Tesseract LSTM),occlusion_black,5,<INS>,I,insertion,175
+ocr,OCR (Tesseract LSTM),noise_background,10,W,<DEL>,deletion,161
+ocr,OCR (Tesseract LSTM),noise_full,15,W,<DEL>,deletion,161
+ocr,OCR (Tesseract LSTM),noise_background,10,M,<DEL>,deletion,160
+ocr,OCR (Tesseract LSTM),noise_full,20,M,<DEL>,deletion,160
+cnn_clean,CNN 1 (tīri dati),blur,3,M,W,substitution,160
+ocr,OCR (Tesseract LSTM),noise_background,15,W,<DEL>,deletion,159
+ocr,OCR (Tesseract LSTM),noise_full,20,W,<DEL>,deletion,159
+ocr,OCR (Tesseract LSTM),threshold_error,40,M,<DEL>,deletion,159
+ocr,OCR (Tesseract LSTM),noise_background,15,M,<DEL>,deletion,158
+ocr,OCR (Tesseract LSTM),threshold_error,40,W,<DEL>,deletion,158
+ocr,OCR (Tesseract LSTM),threshold_error,30,M,<DEL>,deletion,157
+cnn_clean,CNN 1 (tīri dati),resize_degradation,25,M,W,substitution,157
+ocr,OCR (Tesseract LSTM),noise_background,10,T,<DEL>,deletion,156
+ocr,OCR (Tesseract LSTM),noise_background,15,T,<DEL>,deletion,156
+ocr,OCR (Tesseract LSTM),noise_full,15,M,<DEL>,deletion,156
+ocr,OCR (Tesseract LSTM),noise_full,20,T,<DEL>,deletion,156
+cnn_clean,CNN 1 (tīri dati),blur,3,T,W,substitution,156
+ocr,OCR (Tesseract LSTM),threshold_error,40,T,<DEL>,deletion,155
+cnn_clean,CNN 1 (tīri dati),blur,2,M,W,substitution,155
+cnn_clean,CNN 1 (tīri dati),erosion,2,M,i,substitution,155
+ocr,OCR (Tesseract LSTM),threshold_error,30,T,<DEL>,deletion,154
+ocr,OCR (Tesseract LSTM),threshold_error,30,W,<DEL>,deletion,154
+cnn_clean,CNN 1 (tīri dati),resize_degradation,35,M,W,substitution,154
+ocr,OCR (Tesseract LSTM),noise_background,10,a,<DEL>,deletion,153
+ocr,OCR (Tesseract LSTM),noise_background,10,v,<DEL>,deletion,153
+ocr,OCR (Tesseract LSTM),noise_full,20,v,<DEL>,deletion,153
+ocr,OCR (Tesseract LSTM),threshold_error,40,v,<DEL>,deletion,153
+cnn_clean,CNN 1 (tīri dati),erosion,2,W,i,substitution,153
+cnn_clean,CNN 1 (tīri dati),erosion,3,M,i,substitution,153
+cnn_clean,CNN 1 (tīri dati),resize_degradation,25,T,W,substitution,153
+ocr,OCR (Tesseract LSTM),noise_full,20,a,<DEL>,deletion,152
+ocr,OCR (Tesseract LSTM),noise_background,10,m,<DEL>,deletion,151
+ocr,OCR (Tesseract LSTM),noise_background,15,v,<DEL>,deletion,151
+ocr,OCR (Tesseract LSTM),noise_full,15,T,<DEL>,deletion,151
+ocr,OCR (Tesseract LSTM),noise_full,20,m,<DEL>,deletion,151
+ocr,OCR (Tesseract LSTM),threshold_error,40,a,<DEL>,deletion,151
+cnn_clean,CNN 1 (tīri dati),blur,1.5,M,W,substitution,151
+cnn_clean,CNN 1 (tīri dati),blur,2,T,W,substitution,151
+ocr,OCR (Tesseract LSTM),noise_background,10,w,<DEL>,deletion,150
+ocr,OCR (Tesseract LSTM),noise_background,15,m,<DEL>,deletion,150
+ocr,OCR (Tesseract LSTM),noise_full,15,v,<DEL>,deletion,150
+ocr,OCR (Tesseract LSTM),noise_full,20,w,<DEL>,deletion,150
+ocr,OCR (Tesseract LSTM),threshold_error,30,a,<DEL>,deletion,150
+ocr,OCR (Tesseract LSTM),threshold_error,40,w,<DEL>,deletion,150
+cnn_clean,CNN 1 (tīri dati),resize_degradation,35,T,W,substitution,150
+ocr,OCR (Tesseract LSTM),noise_background,10,U,<DEL>,deletion,149
+ocr,OCR (Tesseract LSTM),noise_background,10,j,<DEL>,deletion,149
+ocr,OCR (Tesseract LSTM),noise_background,10,u,<DEL>,deletion,149
+ocr,OCR (Tesseract LSTM),noise_background,15,a,<DEL>,deletion,149
+ocr,OCR (Tesseract LSTM),noise_background,15,j,<DEL>,deletion,149

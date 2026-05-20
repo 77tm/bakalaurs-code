@@ -1,7 +1,7 @@
 {
   "data": "data/cnn_clean",
   "out": "results/cnn/full_image_clean",
-  "epochs": 15,
+  "epochs": 25,
   "batch_size": 64,
   "lr": 0.001,
   "weight_decay": 0.0001,
@@ -9,8 +9,9 @@
   "seed": 12345,
   "patience": 6,
   "device": "mps",
+  "augmentation": "none",
   "progress_every": 25,
-  "charset": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ",
+  "charset": "abcdefghijkmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ",
   "label_length": 7,
   "image_size": [
     280,

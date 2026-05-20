@@ -1,4 +1,4 @@
 method_key,method,degradation,intensity,n,exact_match_accuracy,character_accuracy,cer,normalized_levenshtein,mean_edit_distance,substitution_rate,insertion_rate,deletion_rate,length_correct_rate,blank_output_rate,invalid_removed_rate,avg_runtime_ms
-ocr,OCR Tesseract LSTM,overall,all,62000,0.416516,0.709758,0.324136,0.308128,2.268952,0.091724,0.033894,0.198518,0.634129,0.183065,0.000000,102.929153
-cnn_clean,CNN clean-trained,overall,all,62000,0.180387,0.364240,0.636505,0.636505,4.455532,0.635016,0.000744,0.000744,1.000000,0.000000,0.000000,0.068411
-cnn_augmented,CNN augmented-trained,overall,all,62000,0.727581,0.848878,0.151470,0.151470,1.060290,0.150774,0.000348,0.000348,1.000000,0.000000,0.000000,0.034099
+ocr,OCR (Tesseract LSTM),overall,all,62000,0.478613,0.722230,0.309993,0.294675,2.169952,0.077652,0.032224,0.200118,0.635613,0.183806,0.000000,89.544695
+cnn_clean,CNN 1 (tīri dati),overall,all,62000,0.185597,0.350878,0.649786,0.649786,4.548500,0.648459,0.000664,0.000664,1.000000,0.000000,0.000000,0.035485
+cnn_augmented,CNN 2 (augmentēti dati),overall,all,62000,0.757903,0.870965,0.129468,0.129468,0.906274,0.128601,0.000433,0.000433,1.000000,0.000000,0.000000,0.056658
